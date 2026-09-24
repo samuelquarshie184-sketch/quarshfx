@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ app_name }} — Academy</title>
+<link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+<link rel="stylesheet" href="/static/css/dashboard.css">
+<style>
+.lesson{padding:18px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,var(--bg-2),var(--bg-1));}
+.lesson h3{color:var(--gold-2);margin-bottom:8px;font-size:17px}
+.lesson p{color:var(--txt-2);font-size:14px}
+.lesson ul{margin:8px 0 0 18px;color:var(--txt-2);font-size:14px}
+.step{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}
+.step .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--grad-gold);color:#1a1205;font-weight:800;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">
+    <img src="/static/logo.svg" alt="QUARSHFX logo">
+    <div><div class="name"><b>QUARSH</b>FX</div><div class="sub">Intelligence</div></div>
+  </div>
+  <div class="nav-tabs">
+    <a href="/">Dashboard</a>
+    <a href="/training" class="active">Academy</a>
+  </div>
+  <div class="spacer"></div>
+  <div class="clock"><b style="color:var(--gold-2)">Free Forex Training</b></div>
+</div>
+
+<div class="wrap">
+  <div class="card" style="margin-bottom:14px">
+    <h2 style="color:var(--gold-2)">🎓 QUARSHFX Academy — Learn Forex Free</h2>
+    <p style="color:var(--txt-2);margin-top:8px">A clear, no-nonsense path from beginner to confident trader. Read in order, then practice on the demo dashboard.</p>
+  </div>
+
+  <div class="row g2" style="margin-bottom:14px">
+    <div class="lesson">
+      <h3>1. What is Forex?</h3>
+      <p>The foreign exchange (forex) market is where currencies are traded in pairs (e.g. EUR/USD). You profit by correctly predicting whether one currency will strengthen or weaken against the other.</p>
+      <ul><li>It's the largest market on earth — over $7 trillion daily</li><li>Runs 24 hours, 5 days a week across global sessions</li><li>A "pip" is the smallest price move (usually 0.0001)</li></ul>
+    </div>
+    <div class="lesson">
+      <h3>2. Reading a Signal</h3>
+      <p>Every QUARSHFX signal gives you four things:</p>
+      <ul><li><b>Direction</b> — BUY (expect up) or SELL (expect down)</li><li><b>Entry</b> — the price to open the trade</li><li><b>Stop-Loss (SL)</b> — exit if it goes against you (caps loss)</li><li><b>Take-Profit (TP)</b> — exit in profit</li></ul>
+      <p style="margin-top:8px">Our default is a <b>1:2 risk:reward</b> — risk 1 to make 2.</p>
+    </div>
+    <div class="lesson">
+      <h3>3. Signal Strength & RSI</h3>
+      <p><b>Strength</b> (0–100%) blends momentum, trend and conviction. <b>RSI</b> measures overbought/oversold:</p>
+      <ul><li><b style="color:var(--red-2)">RSI ≥ 70</b> = overbought (possible reversal down)</li><li><b style="color:var(--green-2)">RSI ≤ 30</b> = oversold (possible reversal up)</li><li>Auto-trades only fire from <b>65%</b> strength</li></ul>
+    </div>
+    <div class="lesson">
+      <h3>4. Risk Management (the real edge)</h3>
+      <p>Professionals survive because they manage risk, not because they win every trade.</p>
+      <ul><li>Risk only <b>1–2%</b> of your account per trade</li><li>Always set a stop-loss — never "hope"</li><li>Live cap: <b>6 trades/day</b> on this platform</li><li>Use DEMO mode until you're consistently profitable</li></ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--gold-2);margin-bottom:14px">🚀 Getting Started on QUARSHFX — 5 Steps</h3>
+    <div class="step"><div class="n">1</div><p><b>Open the Dashboard</b> and watch live signals populate every few seconds.</p></div>
+    <div class="step"><div class="n">2</div><p><b>Stay in DEMO mode.</b> Copy any signal's Entry/SL/TP to a demo broker account.</p></div>
+    <div class="step"><div class="n">3</div><p><b>Enable Auto-Trade</b> only once you understand the 65% strength rule. It will never exceed 6 live trades/day.</p></div>
+    <div class="step"><div class="n">4</div><p><b>Watch the bell</b> — it rings on strong signals, and notifies you on Telegram / WhatsApp / Email.</p></div>
+    <div class="step"><div class="n">5</div><p><b>Use the kill-switch</b> the moment a trade feels wrong. You're always in control.</p></div>
+  </div>
+
+  <div class="card disclaimer" style="margin-top:14px">
+    <b>⚠ Education, not advice.</b> This academy teaches mechanics and risk. It is not financial advice,
+    and no signal — however strong — guarantees profit. Trading carries real risk of loss.
+  </div>
+
+  <footer>© QUARSHFX Intelligence · {{ owner.name }} · {{ owner.email }}</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets — NEVER commit
+.env
+
+# Runtime database (regenerated per host; back up separately if needed)
+quarshfx.db
+quarshfx.db-wal
+quarshfx.db-shm
+
+# Trained ML model (regenerated on first run; back up to persist learning)
+ml_model.json
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

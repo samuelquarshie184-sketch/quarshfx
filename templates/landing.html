@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="QUARSHFX Intelligence — AI-driven forex, metals & crypto signal platform. 12 indicators, 8-factor confluence, multi-broker auto-trading. Institutional-grade intelligence for serious traders.">
+<title>QUARSHFX Intelligence — AI Forex & Multi-Asset Signal Terminal</title>
+<link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+<!-- Using system fonts to prevent render blocking -->
+<style>
+:root{--bg-0:#04060c;--bg-1:#080d18;--bg-2:#0d1424;--bg-3:#121c30;--line:#1a2640;--line-2:#243454;--gold:#E0A92E;--gold-2:#F7D774;--gold-3:#FFD86B;--green:#00E676;--green-2:#34D399;--green-dim:#0a3622;--red:#FF3B5C;--red-2:#ff6675;--red-dim:#36131e;--cyan:#00E5FF;--cyan-dim:#0a2a36;--violet:#7C5CFC;--blue:#2f7fe0;--txt:#F0F4FF;--txt-2:#A0B0CC;--txt-3:#5E6F8C;--grad-gold:linear-gradient(135deg,#FFD86B,#E0A92E 60%,#B8860B);--grad-cyan:linear-gradient(135deg,#00E5FF,#5aa2ff);--grad-green:linear-gradient(135deg,#00E676,#1FB57A);--glow-gold:0 0 40px rgba(224,169,46,.25);--glow-cyan:0 0 30px rgba(0,229,255,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;background:var(--bg-0);color:var(--txt);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+canvas{display:block}
+
+/* ==================== PARTICLE BG ==================== */
+#particleBg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.6}
+.bg-overlay{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(224,169,46,.08),transparent 60%),radial-gradient(ellipse 60% 40% at 80% 20%,rgba(0,229,255,.05),transparent 60%)}
+
+/* ==================== NAV ==================== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;gap:14px;padding:12px 30px;background:rgba(4,6,12,.7);backdrop-filter:blur(20px);border-bottom:1px solid rgba(26,38,64,.5)}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:36px;height:36px;filter:drop-shadow(0 0 8px rgba(224,169,46,.3))}.brand .name{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;font-weight:800;font-weight:800;font-size:17px;letter-spacing:-.5px}.brand .name b{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}.brand .sub{font-size:8px;letter-spacing:3px;color:var(--txt-3);text-transform:uppercase}
+.spacer{flex:1}
+.nav-links{display:flex;gap:20px;align-items:center}
+.nav-links a{font-size:13px;color:var(--txt-2);font-weight:600;transition:color .2s}
+.nav-links a:hover{color:var(--gold-2)}
+.nav .btn{padding:9px 18px;border-radius:8px;border:none;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s;font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif}
+.nav .btn.gold{background:var(--grad-gold);color:#1a1205;box-shadow:var(--glow-gold)}
+.nav .btn.gold:hover{transform:translateY(-1px);box-shadow:0 0 50px rgba(224,169,46,.4)}
+.nav .btn.ghost{background:transparent;border:1px solid var(--line-2);color:var(--txt)}
+
+/* ==================== HERO ==================== */
+.hero-wrap{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding-top:60px}
+.hero-canvas-wrap{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;opacity:.85}
+#heroChart{width:100%;height:100%}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:800px;padding:40px 22px;background:rgba(4,6,12,.3);backdrop-filter:blur(2px);border-radius:24px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:999px;border:1px solid rgba(224,169,46,.3);background:rgba(224,169,46,.05);font-size:12px;color:var(--gold-2);font-weight:600;margin-bottom:20px;backdrop-filter:blur(10px)}
+.hero-badge .live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%{box-shadow:0 0 0 0 rgba(0,230,118,.6)}70%{box-shadow:0 0 0 8px rgba(0,230,118,0)}100%{box-shadow:0 0 0 0 rgba(0,230,118,0)}}
+.hero h1{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:clamp(32px,6vw,58px);font-weight:800;line-height:1.05;margin-bottom:16px;letter-spacing:-2px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.hero h1 .gradient-text{background:linear-gradient(135deg,#FFD86B,#E0A92E 40%,#00E5FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .glow-accent{color:var(--green);text-shadow:0 0 20px rgba(0,230,118,.4)}
+.hero p.lead{font-size:clamp(14px,2vw,18px);color:var(--txt-2);max-width:620px;margin:0 auto 28px;font-weight:400}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.cta-row .btn{padding:14px 32px;border-radius:12px;border:none;font-weight:700;font-size:15px;cursor:pointer;transition:all .25s;font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif}
+.cta-row .btn.gold{background:var(--grad-gold);color:#0a0805;box-shadow:var(--glow-gold)}
+.cta-row .btn.gold:hover{transform:translateY(-2px);box-shadow:0 8px 50px rgba(224,169,46,.35)}
+.cta-row .btn.outline{background:rgba(255,255,255,.03);border:1px solid var(--line-2);color:var(--txt);backdrop-filter:blur(10px)}
+.cta-row .btn.outline:hover{border-color:var(--cyan);box-shadow:var(--glow-cyan)}
+.hero-trust{color:var(--txt-3);font-size:12px;margin-top:10px}
+.hero-stats{display:flex;gap:30px;justify-content:center;margin-top:24px}
+.hero-stat{text-align:center}.hero-stat .num{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:24px;font-weight:800;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-stat .lbl{font-size:10px;color:var(--txt-3);text-transform:uppercase;letter-spacing:1.5px;margin-top:2px}
+
+/* ==================== SECTIONS ==================== */
+.section{position:relative;z-index:1;padding:60px 0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.sec-head{text-align:center;margin-bottom:36px}
+.sec-head h2{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:clamp(24px,3.5vw,36px);font-weight:700;margin-bottom:10px;letter-spacing:-1px}
+.sec-head p{color:var(--txt-2);max-width:560px;margin:0 auto;font-size:15px}
+.sec-tag{display:inline-block;padding:4px 14px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.02);font-size:11px;color:var(--cyan);font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:2px}
+
+/* ==================== FEATURES ==================== */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat-card{background:linear-gradient(180deg,rgba(13,20,36,.8),rgba(8,13,24,.8));border:1px solid var(--line);border-radius:16px;padding:22px;transition:all .25s;backdrop-filter:blur(10px);position:relative;overflow:hidden}
+.feat-card:hover{border-color:var(--line-2);transform:translateY(-2px);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.feat-card .ic{font-size:28px;margin-bottom:10px;display:inline-block}
+.feat-card h3{font-size:15px;margin-bottom:6px;font-weight:700}
+.feat-card p{color:var(--txt-2);font-size:13px;line-height:1.5}
+.feat-card .accent{position:absolute;top:0;left:0;width:100%;height:3px;border-radius:16px 16px 0 0}
+.feat-card .accent.gold{background:var(--grad-gold)}.feat-card .accent.cyan{background:var(--grad-cyan)}.feat-card .accent.green{background:var(--grad-green)}
+
+/* ==================== TRADE TYPES ==================== */
+.trade-types{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.trade-type{background:rgba(8,13,24,.6);border:1px solid var(--line);border-radius:14px;padding:18px;transition:all .25s}
+.trade-type:hover{border-color:var(--line-2);transform:translateY(-1px)}
+.trade-type h4{font-size:14px;margin-bottom:6px;font-weight:700}
+.trade-type p{font-size:12px;color:var(--txt-2)}
+
+/* ==================== AUTH ==================== */
+.auth-section{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:linear-gradient(135deg,rgba(13,20,36,.8),rgba(8,13,24,.8));border:1px solid var(--line);border-radius:20px;padding:34px;margin:30px 0;backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.auth-form{background:rgba(4,6,12,.5);border:1px solid var(--line);border-radius:14px;padding:26px}
+.auth-form h3{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;font-weight:800;color:var(--gold-2);font-size:20px;margin-bottom:14px}
+.auth-form input{width:100%;background:rgba(8,13,24,.6);border:1px solid var(--line);border-radius:8px;padding:11px 14px;color:var(--txt);font-size:14px;margin-bottom:10px;font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;transition:border .2s}
+.auth-form input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(224,169,46,.1)}
+.auth-form .err{color:var(--red-2);font-size:11px;min-height:14px;margin-bottom:6px}
+.auth-form .btn{width:100%;padding:12px;border-radius:8px;border:none;font-weight:700;font-size:14px;cursor:pointer;margin-top:4px;font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;transition:all .2s}
+.auth-form .btn.gold{background:var(--grad-gold);color:#0a0805}
+.auth-form .btn.gold:hover{box-shadow:var(--glow-gold)}
+.auth-info h3{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;font-weight:800;color:var(--gold-2);font-size:22px;margin-bottom:10px}
+.auth-info p{color:var(--txt-2);font-size:14px;margin-bottom:8px}
+.auth-info ul{list-style:none;padding:0;margin:10px 0}
+.auth-info li{font-size:13px;color:var(--txt-2);padding:4px 0;padding-left:22px;position:relative}
+.auth-info li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.toggle-text{font-size:13px;color:var(--txt-2);text-align:center;margin-top:10px}
+.toggle-text a{color:var(--cyan);cursor:pointer;text-decoration:underline;font-weight:600}
+.pw-container{position:relative;width:100%}.pw-toggle{position:absolute;right:10px;top:14px;transform:translateY(0);cursor:pointer;font-size:18px;background:none;border:none;padding:4px}
+.forgot-link{color:var(--cyan);cursor:pointer;font-size:12px;text-decoration:underline;float:right;margin-bottom:6px}
+
+/* ==================== PRICING ==================== */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:900px;margin:0 auto}
+.price{background:linear-gradient(180deg,rgba(13,20,36,.8),rgba(8,13,24,.8));border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center;transition:all .25s;backdrop-filter:blur(10px)}
+.price:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.price.hot{border-color:var(--gold);box-shadow:var(--glow-gold);position:relative}
+.price .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--grad-gold);color:#0a0805;font-size:10px;font-weight:800;padding:4px 14px;border-radius:999px;letter-spacing:1px}
+.price h3{font-size:15px;color:var(--txt-2);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.price .amt{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:38px;font-weight:800;margin-bottom:4px}.price .amt b{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.price .per{color:var(--txt-3);font-size:12px;margin-bottom:18px}
+.price ul{list-style:none;text-align:left;margin-bottom:22px}.price li{font-size:13px;color:var(--txt-2);padding:5px 0;padding-left:24px;position:relative}
+.price li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.price .btn{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--txt);font-weight:600;font-size:13px;cursor:pointer;font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;transition:all .2s}
+.price.hot .btn{background:var(--grad-gold);color:#0a0805;border:none}
+.price .btn:hover{border-color:var(--cyan)}
+
+/* ==================== DISC + SECURITY ==================== */
+.disc{background:linear-gradient(135deg,rgba(58,29,18,.3),rgba(36,18,8,.3));border:1px solid rgba(107,58,30,.3);border-radius:12px;padding:16px;font-size:12px;color:#ffcfb0;margin:26px 0}
+.disc b{color:#ffb877}
+
+/* ==================== PARTNERS ==================== */
+.partners{padding:40px 0;border-top:1px solid var(--line)}
+.partners h3{text-align:center;font-size:12px;color:var(--txt-3);text-transform:uppercase;letter-spacing:3px;margin-bottom:20px;font-weight:600}
+.partner-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:36px;align-items:center}
+.partner{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:18px;font-weight:700;color:var(--txt-3);opacity:.4;transition:all .3s;cursor:default;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
+.partner:hover{opacity:1;color:var(--txt);transform:scale(1.05)}
+.partner .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.6}
+.partners-note{text-align:center;font-size:11px;color:var(--txt-3);margin-top:16px}
+
+/* ==================== FOOTER ==================== */
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--txt-3);font-size:12px;background:rgba(4,6,12,.5)}
+footer .owner{margin-top:8px;color:var(--txt-2)}
+footer .contact-links{margin-top:10px;display:flex;gap:16px;justify-content:center}
+footer .contact-links a{color:var(--txt-2);text-decoration:none;transition:color .2s}
+footer .contact-links a:hover{color:var(--gold-2)}
+
+/* ==================== TOAST ==================== */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--grad-gold);color:#0a0805;padding:12px 24px;border-radius:10px;font-weight:700;font-size:14px;z-index:9999;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+
+/* ==================== RESPONSIVE ==================== */
+@media(max-width:820px){.feat-grid,.price-grid,.stats,.trade-types,.auth-section{grid-template-columns:1fr}.nav-links{display:none}.hero-stats{flex-wrap:wrap;gap:16px}}
+</style>
+</head>
+<body>
+
+<!-- Particle Background -->
+<canvas id="particleBg"></canvas>
+<div class="bg-overlay"></div>
+
+<!-- Nav -->
+<div class="nav">
+  <div class="brand"><img src="/static/logo.svg" alt="QUARSHFX"><div><div class="name"><b>QUARSH</b>FX</div><div class="sub">Intelligence</div></div></div>
+  <div class="spacer"></div>
+  <div class="nav-links"><a href="#features">Features</a><a href="#trade-types">Trading</a><a href="#pricing">Pricing</a></div>
+  <a class="btn ghost" href="#auth">Login</a>
+  <a class="btn gold" href="#auth">Get Started</a>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<div class="hero-wrap">
+  <div class="hero-canvas-wrap"><canvas id="heroChart"></canvas></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="live-dot"></span> AI LIVE · 12 INDICATORS · 8-FACTOR CONFLUENCE</div>
+    <h1>Trade Smarter with<br><span class="gradient-text">AI Signal Intelligence</span></h1>
+    <p class="lead">Institutional-grade forex, metals &amp; crypto signals powered by 12 technical indicators, Bollinger Bands, candle patterns, and multi-timeframe confluence. Auto-trading on Deriv &amp; Binance.</p>
+    <div class="cta-row">
+      <a class="btn gold" href="#auth">🚀 Start Trading Smarter</a>
+      <a class="btn outline" href="#features">View Live Signals</a>
+    </div>
+    <div class="hero-trust">RSI · EMA · MACD · ATR · Bollinger · Candle Patterns · Divergence · Trend Filter · MTF · Economic Calendar</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">11</div><div class="lbl">Instruments</div></div>
+      <div class="hero-stat"><div class="num">12</div><div class="lbl">Indicators</div></div>
+      <div class="hero-stat"><div class="num">7</div><div class="lbl">Tabs</div></div>
+      <div class="hero-stat"><div class="num">3</div><div class="lbl">Trade Types</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ==================== FEATURES ==================== -->
+<section class="section" id="features">
+  <div class="sec-head">
+    <div class="sec-tag">Platform</div>
+    <h2>Everything a Professional Trader Needs</h2>
+    <p>A complete 7-tab trading terminal — not just signals. Powered by our <b style="color:var(--gold-2)">V2 6-Layer Confluence Engine</b>, backtested on 9,400+ real trades, and engineered for clarity and risk control.</p>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="accent gold"></div><div class="ic">🧠</div><h3>V2 6-Layer Signal Engine</h3><p>Every signal is the weighted vote of 6 independent layers — Technical, Market Structure, Smart Money (SMC), Fundamentals (Fear &amp; Greed), Machine Learning &amp; Advanced. No single indicator decides; confluence only. Entry/SL/TP1/TP2/TP3 copy cards for FTMO, MT4, MT5.</p></div>
+    <div class="feat-card"><div class="accent cyan"></div><div class="ic">📈</div><h3>Spot Trading Advisor</h3><p>BUY/SELL/HOLD recommendations with confidence %, risk score, Bollinger Bands, and candle pattern detection for every instrument.</p></div>
+    <div class="feat-card"><div class="accent gold"></div><div class="ic">⚡</div><h3>Scalping Engine</h3><p>15-minute directional predictions with auto-trade on Deriv. Momentum-based, cooldown-protected, only triggers on strong non-risk setups.</p></div>
+    <div class="feat-card"><div class="accent green"></div><div class="ic">📡</div><h3>Pulse Command Center</h3><p>Live economic calendar with countdown, news feed with AI sentiment, session clock, correlation matrix, risk-of-the-day, and account health.</p></div>
+    <div class="feat-card"><div class="accent cyan"></div><div class="ic">🧠</div><h3>AI Model + Chat</h3><p>Logistic-regression engine trained on real candles. Auto-retrains from outcomes. Plus floating AI assistant answering FAQs 24/7.</p></div>
+    <div class="feat-card"><div class="accent green"></div><div class="ic">🔬</div><h3>Backtest + Validator</h3><p>Full strategy backtester with walk-forward validation and anti-overfit scoring. Know if your edge is real before risking money.</p></div>
+    <div class="feat-card"><div class="accent gold"></div><div class="ic">🛡️</div><h3>Hybrid Risk Control</h3><p>Auto-trade blocks at RSI extremes. Daily loss limit (5%), consecutive loss circuit breaker, economic news blackout window.</p></div>
+    <div class="feat-card"><div class="accent cyan"></div><div class="ic">💱</div><h3>Multi-Broker Auto-Trade</h3><p>Deriv (options CALL/PUT) + Binance (crypto spot). Auto-selects the right broker per signal type. Manual copy cards always available.</p></div>
+    <div class="feat-card"><div class="accent green"></div><div class="ic">🔒</div><h3>Secure &amp; Professional</h3><p>Paystack payments, PBKDF2 hashing, rate limiting, multi-user accounts, broadcast newsletters, social trading leaderboard.</p></div>
+  </div>
+</section>
+
+<!-- ==================== TRADE TYPES ==================== -->
+<section class="section" id="trade-types">
+  <div class="sec-head">
+    <div class="sec-tag">Trading Styles</div>
+    <h2>Three Trading Types — One Platform</h2>
+    <p>QUARSHFX supports all three major trading styles. Choose what fits your strategy.</p>
+  </div>
+  <div class="trade-types">
+    <div class="trade-type" style="border-top:3px solid var(--cyan)"><h4 style="color:var(--cyan)">📊 CFD / FTMO (Traditional)</h4><p>Trade price movements on MT4, MT5, FTMO, Exness. Open positions with SL/TP, hold minutes to weeks. <b>Tab:</b> CFD/FTMO + Spot Advisor</p></div>
+    <div class="trade-type" style="border-top:3px solid var(--gold)"><h4 style="color:var(--gold-2)">⚡ Options / Scalping (Deriv)</h4><p>Predict UP (CALL) or DOWN (PUT) for 15 minutes. Fixed risk — max loss = stake only. <b>Tab:</b> Scalping (auto-trade on Deriv)</p></div>
+    <div class="trade-type" style="border-top:3px solid var(--green)"><h4 style="color:var(--green-2)">🪙 Spot (Binance)</h4><p>Buy and own real crypto assets. Hold indefinitely, sell whenever. No leverage. <b>Tab:</b> Auto-trade via Binance bridge</p></div>
+  </div>
+</section>
+
+<!-- ==================== AUTH ==================== -->
+<section class="section" id="auth">
+  <div class="auth-section">
+    <div class="auth-info">
+      <h3>Access Your Trading Terminal</h3>
+      <p>Register free for your own private trade ledger, signal alerts, and full 7-tab dashboard access.</p>
+      <ul>
+        <li><b>Free Starter:</b> Live signals, copy cards, CSV export, demo ledger</li>
+        <li><b>Pro Trader ($30/mo):</b> Email alerts, hybrid risk control, backtesting, Pulse center</li>
+        <li><b>Elite ($50/mo):</b> Live broker bridge, Binance spot, priority support</li>
+        <li><b>All plans:</b> 7-tab terminal, 12 indicators, AI assistant</li>
+      </ul>
+    </div>
+    <div class="auth-form" id="authBox">
+      <div id="loginForm">
+        <h3>🔑 Login</h3>
+        <input id="lUser" placeholder="Username" autocomplete="username">
+        <div class="pw-container"><input type="password" id="lPass" placeholder="Password" autocomplete="current-password"><button type="button" class="pw-toggle" onclick="togglePw('lPass',this)">👁</button></div>
+        <span class="forgot-link" onclick="showReset()">Forgot Password?</span>
+        <div class="err" id="lErr"></div>
+        <button class="btn gold" onclick="doLogin()">Login to Dashboard</button>
+        <div class="toggle-text">No account? <a onclick="showRegister()">Register Free →</a></div>
+      </div>
+      <div id="registerForm" style="display:none">
+        <h3>📝 Register Free</h3>
+        <input id="rUser" placeholder="Choose username (min 3 chars)">
+        <input id="rEmail" type="email" placeholder="Email (for admin/Paystack)">
+        <div class="pw-container"><input type="password" id="rPass" placeholder="Password (min 6 chars)"><button type="button" class="pw-toggle" onclick="togglePw('rPass',this)">👁</button></div>
+        <div class="err" id="rErr"></div>
+        <button class="btn gold" onclick="doRegister()">Create Account</button>
+        <div class="toggle-text">Already registered? <a onclick="showLogin()">← Login</a></div>
+      </div>
+      <div id="resetForm" style="display:none">
+        <h3>🔐 Reset Password</h3>
+        <input id="resetUser" placeholder="Username">
+        <div class="pw-container"><input type="password" id="resetPassNew" placeholder="New Password"><button type="button" class="pw-toggle" onclick="togglePw('resetPassNew',this)">👁</button></div>
+        <div class="err" id="resetErr"></div>
+        <button class="btn gold" onclick="doReset()">Reset Password</button>
+        <div class="toggle-text"><a onclick="showLogin()">← Back to Login</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PRICING ==================== -->
+<section class="section" id="pricing">
+  <div class="sec-head">
+    <div class="sec-tag">Pricing</div>
+    <h2>Simple, Transparent Pricing</h2>
+    <p>Start free. Upgrade when you're ready for the full intelligence suite.</p>
+  </div>
+  <div class="price-grid">
+    <div class="price"><h3>Starter</h3><div class="amt"><b>Free</b></div><div class="per">forever</div>
+      <ul><li>Live signal dashboard (7 tabs)</li><li>11 instruments</li><li>Copy cards + CSV export</li><li>Demo trade ledger</li><li>AI chat assistant</li></ul>
+      <a class="btn" href="#auth">Get Started</a>
+    </div>
+    <div class="price hot"><span class="tag">POPULAR</span><h3>Pro Trader</h3><div class="amt"><b>$30</b></div><div class="per">per month</div>
+      <ul><li>Everything in Starter</li><li>Email alerts</li><li>Hybrid auto-trade control</li><li>Bollinger + candle patterns</li><li>Backtester + walk-forward</li><li>Pulse command center</li></ul>
+      <a class="btn" href="#auth" onclick="setTimeout(function(){showRegister()},300)">Choose Pro</a>
+    </div>
+    <div class="price"><h3>Elite</h3><div class="amt"><b>$50</b></div><div class="per">per month</div>
+      <ul><li>Everything in Pro</li><li>Deriv + Binance bridges</li><li>Server-side trailing stops</li><li>Priority signal routing</li><li>Direct founder support</li></ul>
+      <a class="btn" href="#auth" onclick="setTimeout(function(){showRegister()},300)">Choose Elite</a>
+    </div>
+  </div>
+</section>
+
+<div class="disc"><b>⚠ Risk Disclaimer:</b> QUARSHFX Intelligence is technical decision-support software, NOT financial advice and NOT a guarantee of profit. Trading carries substantial risk of loss. Only trade with capital you can afford to lose. Past performance does not guarantee future results.</div>
+
+<!-- ==================== SECURITY ==================== -->
+<section class="section" style="padding-top:0">
+  <div class="sec-head"><div class="sec-tag">Security</div><h2>🔒 Secure &amp; Trustworthy</h2></div>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="accent green"></div><div class="ic">🔐</div><h3>Secure Checkout</h3><p>Payments processed by Paystack on their PCI-compliant hosted page. We never see or store your card details.</p></div>
+    <div class="feat-card"><div class="accent gold"></div><div class="ic">🛡️</div><h3>Verified Webhooks</h3><p>Every payment is HMAC-signed and re-verified via the Paystack API before activation — no fake payments possible.</p></div>
+    <div class="feat-card"><div class="accent cyan"></div><div class="ic">⏱️</div><h3>Abuse Protection</h3><p>Rate limiting on login &amp; payments stops brute-force. Passwords hashed with PBKDF2 (200k iterations).</p></div>
+  </div>
+</section>
+
+<!-- ==================== PARTNERS ==================== -->
+<div class="partners">
+  <h3>Powered By · Trusted Integrations</h3>
+  <div class="partner-strip">
+    <div class="partner" style="color:#F0B90B"><span class="dot"></span>BINANCE</div>
+    <div class="partner" style="color:#26A69A"><span class="dot"></span>TRADINGVIEW</div>
+    <div class="partner" style="color:#FF6B35"><span class="dot"></span>DERIV</div>
+    <div class="partner" style="color:#5aa2ff"><span class="dot"></span>TWELVEDATA</div>
+    <div class="partner" style="color:#34D399"><span class="dot"></span>COINGECKO</div>
+    <div class="partner" style="color:#F7D774"><span class="dot"></span>FOREX FACTORY</div>
+    <div class="partner" style="color:#00E5FF"><span class="dot"></span>PAYSTACK</div>
+    <div class="partner" style="color:#7C5CFC"><span class="dot"></span>YAHOO FINANCE</div>
+  </div>
+  <div class="partners-note">Integrated with leading trading platforms, data providers, and payment gateways</div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div>© QUARSHFX Intelligence · All rights reserved · v10.6 Pro Terminal</div>
+  <div class="owner">Built by <b>Samuel Kwame Quarshie</b> · Accra, Ghana</div>
+  <div class="contact-links">
+    <a href="mailto:quarshfx@gmail.com">📧 quarshfx@gmail.com</a>
+    <a href="https://wa.me/233558103988?text=Hello%20QUARSHFX" target="_blank">💬 WhatsApp: +233 558 103 988</a>
+  </div>
+</footer>
+
+<script>
+// ==================== AUTH FUNCTIONS ====================
+function togglePw(id,btn){var inp=document.getElementById(id);if(!inp)return;if(inp.type==="password"){inp.type="text";btn.textContent="🙈"}else{inp.type="password";btn.textContent="👁"}}
+function showLogin(){document.getElementById("loginForm").style.display="block";document.getElementById("registerForm").style.display="none";document.getElementById("resetForm").style.display="none"}
+function showRegister(){document.getElementById("loginForm").style.display="none";document.getElementById("registerForm").style.display="block";document.getElementById("resetForm").style.display="none"}
+function showReset(){document.getElementById("loginForm").style.display="none";document.getElementById("registerForm").style.display="none";document.getElementById("resetForm").style.display="block"}
+function getToken(){return localStorage.getItem("qx_t")}function setToken(t){if(t)localStorage.setItem("qx_t",t);else localStorage.removeItem("qx_t")}
+(function(){var _of=window.fetch;window.fetch=function(url,opts){opts=opts||{};var u=typeof url==="string"?url:"";if(u.indexOf("/api/")===0){var t=getToken();if(t){opts.headers=Object.assign({},opts.headers||{},{"Authorization":"Bearer "+t})}}return _of.call(this,url,opts)}})();
+function toast(msg){var t=document.createElement("div");t.textContent=msg;t.className="toast";document.body.appendChild(t);setTimeout(function(){t.remove()},3000)}
+async function doLogin(){var u=document.getElementById("lUser").value.trim(),p=document.getElementById("lPass").value;if(!u||!p){document.getElementById("lErr").textContent="Username and password required";return}document.getElementById("lErr").textContent="";try{var r=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u,password:p})});var d=await r.json();if(r.ok&&d.token){setToken(d.token);toast("✅ Login successful! Loading dashboard...");setTimeout(function(){window.location.href="/app"},1000)}else{document.getElementById("lErr").textContent=d.detail||"Login failed"}}catch(e){document.getElementById("lErr").textContent="Connection error"}}
+async function doRegister(){var u=document.getElementById("rUser").value.trim(),p=document.getElementById("rPass").value,e=document.getElementById("rEmail").value.trim();if(!u||u.length<3){document.getElementById("rErr").textContent="Username min 3 chars";return}if(!p||p.length<6){document.getElementById("rErr").textContent="Password min 6 chars";return}document.getElementById("rErr").textContent="";try{var r=await fetch("/api/auth/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u,password:p,email:e})});var d=await r.json();if(r.ok&&d.token){setToken(d.token);toast("✅ Account created! Loading dashboard...");setTimeout(function(){window.location.href="/app"},1000)}else if(r.ok&&d.pending_approval){document.getElementById("rErr").style.color="var(--gold-2)";document.getElementById("rErr").textContent="✅ "+d.message}else{document.getElementById("rErr").textContent=d.detail||"Registration failed"}}catch(e){document.getElementById("rErr").textContent="Connection error"}}
+async function doReset(){var u=document.getElementById("resetUser").value.trim(),p=document.getElementById("resetPassNew").value;if(!u||!p){document.getElementById("resetErr").textContent="Fill all fields";return}if(p.length<6){document.getElementById("resetErr").textContent="Password min 6 chars";return}try{var r=await fetch("/api/auth/reset-password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u,new_password:p})});var d=await r.json();if(r.ok&&d.ok){toast("✅ Password reset! Login now.");showLogin();document.getElementById("lUser").value=u}else{document.getElementById("resetErr").textContent=d.detail||"Reset failed"}}catch(e){document.getElementById("resetErr").textContent="Connection error"}}
+// Returning-user redirect: fully silent, never blocks page render,
+// never clears token on network error (only on confirmed invalid).
+setTimeout(function(){
+  var tok=getToken();
+  if(!tok)return;
+  fetch("/api/auth/status",{headers:{"Authorization":"Bearer "+tok}})
+    .then(function(r){return r.json()})
+    .then(function(d){
+      if(d&&d.authenticated&&d.user&&!d.user.is_demo){
+        toast("Welcome back, "+d.user.username+"! Loading dashboard...");
+        setTimeout(function(){window.location.href="/app"},1500);
+      }
+    })
+    .catch(function(){});
+},800);
+
+// ==================== PARTICLE BACKGROUND ====================
+try{(function(){
+var c=document.getElementById('particleBg');if(!c)return;var ctx=c.getContext('2d');if(!ctx)return;
+var w,h,particles=[];
+function resize(){w=c.width=window.innerWidth;h=c.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+for(var i=0;i<60;i++){particles.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.5,o:Math.random()*.4+.1})}
+function anim(){ctx.clearRect(0,0,w,h);
+for(var i=0;i<particles.length;i++){var p=particles[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;
+ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle='rgba(224,169,46,'+p.o+')';ctx.fill()}
+// Connect nearby particles
+for(var i=0;i<particles.length;i++){for(var j=i+1;j<particles.length;j++){
+var dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y;
+var d=Math.sqrt(dx*dx+dy*dy);
+if(d<120){ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);
+ctx.lineTo(particles[j].x,particles[j].y);
+ctx.strokeStyle='rgba(0,229,255,'+(0.08*(1-d/120))+')';ctx.lineWidth=.5;ctx.stroke()}}}
+requestAnimationFrame(anim)}
+anim();
+})();}catch(e){console.warn('particle bg error:',e)}
+
+// ==================== HERO CANDLESTICK CHART ====================
+try{(function(){
+var c=document.getElementById('heroChart');if(!c)return;var ctx=c.getContext('2d');if(!ctx)return;
+var w,h,candles=[],maxCandles=60;
+function resize(){var wrap=c.parentElement;w=c.width=wrap.offsetWidth;h=c.height=wrap.offsetHeight;initCandles()}
+function initCandles(){
+candles=[];
+var price=100;
+var candleW=Math.max(8,w/maxCandles*0.7);
+for(var i=0;i<maxCandles+10;i++){
+var change=(Math.random()-.48)*4;
+var open=price;
+price=Math.max(50,price+change);
+var close=price;
+var high=Math.max(open,close)+Math.random()*2;
+var low=Math.min(open,close)-Math.random()*2;
+candles.push({open:open,close:close,high:high,low:low,bull:close>=open,age:0})}
+}
+resize();window.addEventListener('resize',resize);
+var frameCount=0;
+function draw(){
+ctx.clearRect(0,0,w,h);
+// Grid lines
+ctx.strokeStyle='rgba(26,38,64,.3)';ctx.lineWidth=1;
+for(var y=0;y<h;y+=h/6){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+
+var candleW=Math.max(8,w/maxCandles*0.7);
+var spacing=candleW*1.3;
+var allPrices=candles.map(function(c){return c.high}).concat(candles.map(function(c){return c.low}));
+var minP=Math.min.apply(null,allPrices),maxP=Math.max.apply(null,allPrices);
+var range=maxP-minP||1;
+var chartH=h*0.7,chartTop=h*0.15;
+
+function priceToY(p){return chartTop+(maxP-p)/range*chartH}
+
+for(var i=0;i<candles.length;i++){
+var candle=candles[i];
+var x=i*spacing-w*0.1;
+if(x<-candleW)continue;
+
+var yOpen=priceToY(candle.open),yClose=priceToY(candle.close);
+var yHigh=priceToY(candle.high),yLow=priceToY(candle.low);
+var bodyTop=Math.min(yOpen,yClose);
+var bodyH=Math.max(2,Math.abs(yClose-yOpen));
+
+// Wick
+ctx.strokeStyle=candle.bull?'rgba(0,230,118,0.5)':'rgba(255,59,92,0.5)';
+ctx.lineWidth=1.5;
+ctx.beginPath();ctx.moveTo(x+candleW/2,yHigh);ctx.lineTo(x+candleW/2,yLow);ctx.stroke();
+
+// Body with glow
+ctx.shadowBlur=8;
+ctx.shadowColor=candle.bull?'rgba(0,230,118,0.4)':'rgba(255,59,92,0.4)';
+ctx.fillStyle=candle.bull?'rgba(0,230,118,0.75)':'rgba(255,59,92,0.75)';
+ctx.fillRect(x,bodyTop,candleW,bodyH);
+ctx.shadowBlur=0;
+
+// Bright edge
+ctx.fillStyle=candle.bull?'rgba(0,255,130,0.3)':'rgba(255,80,110,0.3)';
+ctx.fillRect(x,bodyTop,candleW,1);
+}
+
+frameCount++;
+// Add new candle periodically
+if(frameCount%45===0){
+var last=candles[candles.length-1];
+var change=(Math.random()-.48)*4;
+var open=last.close;
+var close=Math.max(50,open+change);
+var high=Math.max(open,close)+Math.random()*2;
+var low=Math.min(open,close)-Math.random()*2;
+candles.push({open:open,close:close,high:high,low:low,bull:close>=open,age:0});
+if(candles.length>maxCandles+15)candles.shift();
+}
+requestAnimationFrame(draw);
+}
+draw();
+})();}catch(e){console.warn('candlestick error:',e)}
+</script>
+</body>
+</html>

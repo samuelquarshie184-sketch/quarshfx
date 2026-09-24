@@ -1,0 +1,38 @@
+# QUARSHFX Intelligence — Render Blueprint.
+# Deploy with:  render blueprint deploy  (or import this file in the Render dashboard)
+# Free-tier compatible (the free web service sleeps after 15min idle).
+services:
+  - type: web
+    name: quarshfx-intelligence
+    runtime: python
+    plan: starter                    # upgraded from free for no-sleep + faster builds
+    region: frankfurt               # closest to Accra
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --timeout-keep-alive 30
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      # Secrets — set these in the Render dashboard (never commit real values):
+      - key: OANDA_API_TOKEN
+        sync: false
+      - key: OANDA_ACCOUNT_ID
+        sync: false
+      - key: OANDA_ENVIRONMENT
+        value: practice
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: EMAIL_TO
+        value: Samuelquarshie184@gmail.com
+      # Persist DB + ML model to a disk so they survive redeploys/sleep.
+      # On free tier (no disk) the DB is ephemeral — upgrade for persistence.
+        value: /app/data/quarshfx.db
+    # disk:                          # uncomment on a paid plan for persistence
+    #   name: quarshfx-data
+    #   mountPath: /app/data
+    #   sizeGB: 1

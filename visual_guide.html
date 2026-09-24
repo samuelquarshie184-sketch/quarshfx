@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUARSHFX Intelligence — Build Guide for Beginners</title>
+<style>
+:root{
+  --bg:#05080F; --card:#0F1C33; --line:#1c2c4a;
+  --gold:#E0A92E; --gold-2:#F7D774;
+  --green:#34D399; --red:#ff6675; --blue:#5aa2ff;
+  --txt:#E8EDF6; --txt-2:#9FB0CC; --txt-3:#5E6F8C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:60px}
+.wrap{max-width:900px;margin:0 auto;padding:20px}
+h1{color:var(--gold-2);font-size:30px;text-align:center;margin:20px 0 6px}
+.sub{text-align:center;color:var(--txt-3);font-size:14px;margin-bottom:30px}
+.card{background:linear-gradient(180deg,var(--card),#0A1322);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 10px 30px -15px rgba(0,0,0,.6)}
+.card h2{color:var(--gold-2);font-size:20px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.card h2 .num{background:var(--gold);color:#1a1205;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;flex-shrink:0}
+.card h3{color:var(--blue);font-size:15px;margin:14px 0 6px}
+.card p{color:var(--txt-2);font-size:14px;margin-bottom:8px}
+.cmd{background:#000;border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-family:'Consolas','Courier New',monospace;font-size:13px;color:var(--green);margin:10px 0;overflow-x:auto;position:relative}
+.cmd::before{content:"command >";color:var(--txt-3);font-size:11px;display:block;margin-bottom:4px}
+.copy-hint{color:var(--txt-3);font-size:11px;font-style:italic}
+.tip{background:rgba(95,168,255,.08);border-left:3px solid var(--blue);padding:10px 14px;border-radius:6px;margin:10px 0;font-size:13px;color:#cfe3ff}
+.warn{background:rgba(255,102,117,.08);border-left:3px solid var(--red);padding:10px 14px;border-radius:6px;margin:10px 0;font-size:13px;color:#ffd0d5}
+.success{background:rgba(52,211,153,.08);border-left:3px solid var(--green);padding:10px 14px;border-radius:6px;margin:10px 0;font-size:13px;color:#c8f7e3}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th{background:var(--line);color:var(--gold-2);padding:10px;text-align:left;font-size:12px;text-transform:uppercase}
+td{padding:10px;border-bottom:1px solid var(--line);color:var(--txt-2)}
+td:first-child{color:var(--txt);font-weight:700}
+.tag{display:inline-block;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:700}
+.tag.live{background:rgba(52,211,153,.15);color:var(--green)}
+.tag.gold{background:rgba(224,169,46,.15);color:var(--gold-2)}
+.big-num{font-size:48px;font-weight:800;color:var(--gold-2);text-align:center}
+.rec{display:flex;gap:14px;align-items:flex-start;padding:14px;background:#0A1322;border-radius:10px;margin-bottom:10px;border:1px solid var(--line)}
+.rec .badge{flex-shrink:0;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.rec .badge.hi{background:rgba(242,75,90,.2)}
+.rec .badge.med{background:rgba(245,166,35,.2)}
+.rec .badge.lo{background:rgba(95,168,255,.15)}
+.rec h4{color:var(--txt);font-size:14px;margin-bottom:3px}
+.rec p{color:var(--txt-3);font-size:12px;margin:0}
+footer{text-align:center;color:var(--txt-3);font-size:12px;padding-top:30px;border-top:1px solid var(--line);margin-top:30px}
+.progress{display:flex;gap:6px;margin:20px 0}
+.progress .step{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.progress .step.done{background:var(--green)}
+.file-badge{display:inline-block;background:var(--gold);color:#1a1205;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:700;margin:4px 0}
+@media(max-width:600px){h1{font-size:22px}.card{padding:16px}.big-num{font-size:36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>🚀 QUARSHFX Intelligence</h1>
+<p class="sub">The Complete Beginner's Build Guide — follow these steps in order.<br>You need ZERO experience. Just read and do.</p>
+
+<!-- CURRENCIES -->
+<div class="card">
+<h2><span class="num">💱</span>The 9 Markets Your Bot Watches</h2>
+<p>Your bot watches 9 real, live markets. The prices are REAL — pulled from official banks and exchanges every 10 seconds. No fake numbers.</p>
+
+<h3>🏦 6 Forex Currency Pairs</h3>
+<table>
+<tr><th>Pair</th><th>What it is</th><th>Why it matters</th></tr>
+<tr><td>EUR/USD</td><td>Euro vs US Dollar</td><td><b>The #1 most traded pair on Earth.</b> Europe + USA economy.</td></tr>
+<tr><td>GBP/USD</td><td>British Pound vs US Dollar</td><td>Called "Cable". Big moves, very popular.</td></tr>
+<tr><td>USD/JPY</td><td>US Dollar vs Japanese Yen</td><td>Asia's biggest. A "safe haven" — people buy it when scared.</td></tr>
+<tr><td>USD/CHF</td><td>US Dollar vs Swiss Franc</td><td>Switzerland's money. Another safe haven.</td></tr>
+<tr><td>AUD/USD</td><td>Australian Dollar vs US Dollar</td><td>Tied to gold and commodities. Asia-Pacific trade.</td></tr>
+<tr><td>USD/CAD</td><td>US Dollar vs Canadian Dollar</td><td>Called "Loonie." Tied to oil prices.</td></tr>
+</table>
+
+<h3>🥇 Gold & Silver & Bitcoin</h3>
+<table>
+<tr><th>Symbol</th><th>What it is</th><th>Data source</th></tr>
+<tr><td>XAU/USD (Gold)</td><td>Real gold price in dollars</td><td><span class="tag live">LIVE — Yahoo Finance</span></td></tr>
+<tr><td>XAG/USD (Silver)</td><td>Real silver price</td><td><span class="tag live">LIVE — Yahoo Finance</span></td></tr>
+<tr><td>BTC/USD (Bitcoin)</td><td>Bitcoin price — trades 24/7</td><td><span class="tag live">LIVE — CoinGecko</span></td></tr>
+</table>
+
+<div class="tip">💡 These 9 are the most-traded markets in the world. They have the most buyers and sellers, which makes them the most reliable to analyze.</div>
+</div>
+
+<!-- STEP 1 -->
+<div class="card">
+<h2><span class="num">1</span>Install Python (the language the bot speaks)</h2>
+<p>Python is like a translator. It reads the code and makes your computer do the work.</p>
+
+<h3>Do this:</h3>
+<p>1. Go to <b style="color:var(--blue)">python.org/downloads</b></p>
+<p>2. Click the big yellow button <b>"Download Python 3.12"</b></p>
+<p>3. Open the file you downloaded</p>
+
+<div class="warn">⚠️ <b>CRITICAL STEP!</b> At the bottom of the installer window, there is a checkbox:<br>
+<b>"☑ Add Python to PATH"</b> — <b>YOU MUST CHECK THIS BOX.</b><br>
+If you forget, nothing will work later!</div>
+
+<p>4. Click <b>"Install Now"</b> and wait for it to finish.</p>
+
+<div class="success">✅ To check it worked: open a black "Command Prompt" window and type: <code>python --version</code><br>If you see "Python 3.12.x" — success!</div>
+</div>
+
+<!-- STEP 2 -->
+<div class="card">
+<h2><span class="num">2</span>Get the QUARSHFX code</h2>
+<p>The bot's code is in a folder. Get that folder onto your computer.</p>
+
+<p>If you received a <b>ZIP file</b>:</p>
+<p>1. Right-click the ZIP → <b>"Extract All"</b> (Windows) or double-click (Mac)</p>
+<p>2. You now have a folder called <span class="file-badge">quarshfx</span></p>
+
+<div class="tip">📍 <b>Remember where this folder is!</b><br>For example: <code>C:\Users\YourName\Desktop\quarshfx</code><br>You'll need to find it again in the next step.</div>
+</div>
+
+<!-- STEP 3 -->
+<div class="card">
+<h2><span class="num">3</span>Run the bot (THE EASY WAY — just double-click!)</h2>
+<p>I made special files so you DON'T have to type commands. Just double-click these files!</p>
+
+<h3>First time only — run SETUP:</h3>
+<p>1. Open your <span class="file-badge">quarshfx</span> folder</p>
+<p>2. Find the file called <span class="file-badge" style="background:#1FB57A">SETUP.bat</span></p>
+<p>3. <b>Double-click it.</b> A black window opens.</p>
+<p>4. Press any key when it asks, then WAIT 3-5 minutes. It's installing everything.</p>
+<p>5. When it says "SETUP IS DONE" — close the window.</p>
+
+<div class="success">✅ You only do this ONCE!</div>
+
+<h3>Every time you want to use the bot:</h3>
+<p>1. Find the file called <span class="file-badge" style="background:#1FB57A">RUN.bat</span></p>
+<p>2. <b>Double-click it.</b></p>
+<p>3. Your web browser opens automatically → your dashboard appears! 🎉</p>
+
+<div class="warn">⚠️ Keep the black window OPEN while using the bot. Closing it stops the bot.</div>
+
+<p><b>On Mac?</b> Use <span class="file-badge">START.command</span> instead. Drag it into Terminal and press Enter.</p>
+</div>
+
+<!-- STEP 4 -->
+<div class="card">
+<h2><span class="num">4</span>Connect a real broker (so it can trade)</h2>
+<p>This makes the bot able to place REAL trades. We use <b>OANDA</b> — a trusted broker with a <b>FREE practice account</b> (real prices, but fake money — so you learn with ZERO risk).</p>
+
+<h3>Do this:</h3>
+<p>1. Go to <b style="color:var(--blue)">oanda.com</b> → sign up for a <b>free practice account</b></p>
+<p>2. Find <b>"Manage API Access"</b> → click <b>"Generate API Token"</b></p>
+<p>3. Copy the token (a long code) and your <b>Account ID</b></p>
+<p>4. Open the file <span class="file-badge">.env</span> in your quarshfx folder (use Notepad)</p>
+<p>5. Fill in these lines:</p>
+<div class="cmd">OANDA_API_TOKEN=paste-your-token-here
+OANDA_ACCOUNT_ID=001-001-1234567-001
+OANDA_ENVIRONMENT=practice</div>
+<p>6. Save the file, restart the bot (RUN.bat), click <b>"Re-read .env"</b> on the dashboard</p>
+<p>7. The Broker panel turns <b style="color:var(--green)">green</b>! ✅</p>
+
+<div class="tip">Now switch to <b>LIVE mode</b> + turn on <b>Auto-Trade</b> → strong signals place real trades on your practice account. It's still fake money until you change to <code>OANDA_ENVIRONMENT=live</code>.</div>
+</div>
+
+<!-- STEP 5 -->
+<div class="card">
+<h2><span class="num">5</span>Connect email alerts (so it emails you signals)</h2>
+<p>1. Go to your <b>Google Account → Security</b></p>
+<p>2. Turn ON <b>2-Step Verification</b></p>
+<p>3. Search <b>"App passwords"</b> → create one named "QUARSHFX"</p>
+<p>4. Put the 16-letter code in your <span class="file-badge">.env</span> file:</p>
+<div class="cmd">SMTP_USER=youremail@gmail.com
+SMTP_PASSWORD=your-16-letter-app-password
+EMAIL_TO=youremail@gmail.com</div>
+<p>5. Restart, click <b>"Send Test Email"</b> → check your inbox! ✉️</p>
+</div>
+
+<!-- STEP 6 -->
+<div class="card">
+<h2><span class="num">6</span>Put it on the INTERNET (so the whole world can visit)</h2>
+<p>Right now the bot only works on YOUR computer. Let's make it a real website.</p>
+
+<h3>6a. Put your code on GitHub (free code storage)</h3>
+<p>1. Sign up at <b style="color:var(--blue)">github.com</b></p>
+<p>2. Download <b>GitHub Desktop</b> (desktop.github.com)</p>
+<p>3. Sign in, click <b>"Add existing repository"</b> → choose your quarshfx folder</p>
+<p>4. Type a message like "my forex bot" → click <b>"Commit to main"</b></p>
+<p>5. Click <b>"Push origin"</b> — your code is now online</p>
+
+<h3>6b. Deploy on Render (makes it a live website)</h3>
+<p>1. Sign up at <b style="color:var(--blue)">render.com</b> (free)</p>
+<p>2. Click <b>"New +"</b> → <b>"Blueprint"</b></p>
+<p>3. Select your GitHub repo → Render reads your <span class="file-badge">render.yaml</span> automatically</p>
+<p>4. Click <b>"Apply"</b> → wait 2-3 minutes</p>
+<p>5. Render gives you a link like:</p>
+<div class="cmd" style="color:var(--gold-2)">https://quarshfx-intelligence.onrender.com</div>
+
+<div class="success">🌍 CLICK IT — YOUR APP IS NOW LIVE ON THE INTERNET!<br>Anyone in the world can visit it!</div>
+
+<div class="warn">Free Render: the site "sleeps" after 15 min of nobody visiting. First visit after sleep takes 30 sec to wake. For 24/7, upgrade to Starter ($7/month).</div>
+</div>
+
+<!-- STEP 7 -->
+<div class="card">
+<h2><span class="num">7</span>Install on your PHONE as a real app 📱</h2>
+<p>Once it's a live website, you can install it like a real phone app!</p>
+
+<h3>Android (Chrome):</h3>
+<p>1. Open your live link in Chrome</p>
+<p>2. Tap the <b>three dots (⋮)</b> top-right</p>
+<p>3. Tap <b>"Install app"</b></p>
+
+<h3>iPhone (Safari):</h3>
+<p>1. Open your live link in Safari</p>
+<p>2. Tap the <b>Share</b> button (box with up-arrow)</p>
+<p>3. Tap <b>"Add to Home Screen"</b></p>
+
+<div class="success">📲 It appears on your home screen with the gold QUARSHFX icon — launches full-screen like a native app!</div>
+</div>
+
+<!-- RECOMMENDATIONS -->
+<div class="card">
+<h2><span class="num">💡</span>What I Recommend Adding to FINALIZE the Bot</h2>
+<p>In order of importance — these make the bot better and more complete:</p>
+
+<h3 style="color:var(--red)">🔴 HIGH PRIORITY (do these first)</h3>
+
+<div class="rec">
+<div class="badge hi">1</div>
+<div><h4>Telegram Bot Alerts</h4>
+<p>Right now signals go to email. Traders want INSTANT alerts on their phone. Telegram is free and instant. Takes 5 min to set up via @BotFather. <b>Biggest daily-use upgrade.</b></p></div>
+</div>
+
+<div class="rec">
+<div class="badge hi">2</div>
+<div><h4>More Cryptocurrencies</h4>
+<p>Add Ethereum (ETH), Solana (SOL), XRP, BNB — all free via CoinGecko. Crypto trades 24/7 so the bot is never idle.</p></div>
+</div>
+
+<div class="rec">
+<div class="badge hi">3</div>
+<div><h4>Daily Loss Limit (Risk Governor)</h4>
+<p>Rule: "if I lose X% in one day, STOP all trading." This is what separates pros from gamblers. Protects your money automatically.</p></div>
+</div>
+
+<h3 style="color:var(--gold)">🟡 MEDIUM PRIORITY</h3>
+
+<div class="rec">
+<div class="badge med">4</div>
+<div><h4>More Forex Pairs</h4>
+<p>Add EUR/GBP, EUR/JPY, GBP/JPY, AUD/JPY (the "crosses"). Strong trends, good in different time zones.</p></div>
+</div>
+
+<div class="rec">
+<div class="badge med">5</div>
+<div><h4>Trailing Stop-Loss</h4>
+<p>Stop-loss follows the price as it moves in your favor — locks in profit, lets winners run.</p></div>
+</div>
+
+<div class="rec">
+<div class="badge med">6</div>
+<div><h4>Multi-Timeframe Confirmation</h4>
+<p>Only give a signal when 2+ timeframes agree (e.g. 1-hour AND 4-hour both up). Fewer false signals.</p></div>
+</div>
+
+<div class="rec">
+<div class="badge med">7</div>
+<div><h4>Economic Calendar</h4>
+<p>Pause auto-trading during big news (interest rates, jobs reports) to avoid wild swings.</p></div>
+</div>
+
+<h3 style="color:var(--blue)">🟢 NICE TO HAVE (later)</h3>
+
+<div class="rec">
+<div class="badge lo">8</div>
+<div><h4>Landing Page + Payment (Paystack)</h4>
+<p>A marketing page to attract students. Paystack (works in Ghana 🇬🇭) for subscriptions/training fees.</p></div>
+</div>
+
+<div class="rec">
+<div class="badge lo">9</div>
+<div><h4>Copy-Trading Leaderboard</h4>
+<p>Show top traders. New users can "copy" the best ones. Builds community.</p></div>
+</div>
+
+<div class="rec">
+<div class="badge lo">10</div>
+<div><h4>Voice Alerts + AI Upgrade</h4>
+<p>Spoken alerts ("Strong signal on Gold"). Upgrade the AI to a neural network once you have lots of trade data.</p></div>
+</div>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="card" style="border-color:#6b3a1e;background:linear-gradient(135deg,#3a1d12,#241208)">
+<h2 style="color:#ffb877"><span class="num" style="background:#F24B5A">⚠️</span>Honest Truth About Trading</h2>
+<p style="color:#ffcfb0"><b>This bot is a powerful tool, NOT a magic money machine.</b></p>
+<p style="color:#ffcfb0">1. Start in DEMO mode. Trade fake money for 1-2 months first.</p>
+<p style="color:#ffcfb0">2. Risk only 1-2% per trade. Never bet everything on one signal.</p>
+<p style="color:#ffcfb0">3. Always use a stop-loss. The bot sets one — never remove it.</p>
+<p style="color:#ffcfb0">4. Respect the 6-trades-per-day limit.</p>
+<p style="color:#ffcfb0">5. Past performance ≠ future results. A good backtest isn't a profit promise.</p>
+<p style="color:#ffcfb0">6. <b>Never trade money you cannot afford to lose.</b></p>
+</div>
+
+<footer>
+<p>© QUARSHFX Intelligence · Built by <b>Samuel Kwame Quarshie</b></p>
+<p>Samuelquarshie184@gmail.com · +233 558 103 988 · Accra, Ghana 🇬🇭</p>
+</footer>
+
+</div>
+</body>
+</html>

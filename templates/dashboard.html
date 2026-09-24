@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=yes,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
+<title>QUARSHFX Intelligence</title>
+<link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+<style>
+:root{--bg-0:#05080F;--bg-1:#0A1322;--bg-2:#0F1C33;--line:#1c2c4a;--line-soft:#16223850;--gold:#E0A92E;--gold-2:#F7D774;--green:#1FB57A;--green-2:#34D399;--red:#F24B5A;--red-2:#ff6675;--amber:#F5A623;--blue-2:#5aa2ff;--txt:#E8EDF6;--txt-2:#9FB0CC;--txt-3:#5E6F8C;--radius:16px;--shadow:0 18px 50px -22px rgba(0,0,0,.75);--grad-gold:linear-gradient(135deg,#F7D774,#E0A92E 55%,#B8860B);--grad-blue:linear-gradient(135deg,#2f7fe0,#5aa2ff)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:radial-gradient(1200px 700px at 80% -8%,#14264a33,transparent 60%),var(--bg-0);color:var(--txt);min-height:100vh;line-height:1.45;-webkit-font-smoothing:antialiased}
+.mono{font-variant-numeric:tabular-nums}.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:12px 22px;background:linear-gradient(180deg,#08111f,#0a142464);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:40px;height:40px}.brand .name{font-weight:800;font-size:17px}.brand .name b{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}.brand .sub{font-size:9px;letter-spacing:3px;color:var(--txt-3);text-transform:uppercase}
+.spacer{flex:1}.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--line)}
+.dot{width:8px;height:8px;border-radius:50%}.dot.green{background:var(--green-2);animation:pulse 2s infinite}.dot.red{background:var(--red-2)}.dot.amber{background:var(--amber)}.dot.gray{background:var(--txt-3)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #34d39980}70%{box-shadow:0 0 0 7px #34d39900}100%{box-shadow:0 0 0 0 #34d39900}}
+.clock{font-size:12px;color:var(--txt-2);text-align:right}.clock b{color:var(--gold-2);font-size:14px}
+.wrap{max-width:1500px;margin:0 auto;padding:16px 22px 50px}.row{display:grid;gap:12px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(180deg,var(--bg-2),var(--bg-1));border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}.card .h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.card .h h3{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--txt-2)}
+.kpi{font-size:24px;font-weight:800}.kpi.up{color:var(--green-2)}.kpi.down{color:var(--red-2)}.kpi.gold{color:var(--gold-2)}.muted{color:var(--txt-3);font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:var(--txt-3);font-size:10px;text-transform:uppercase;padding:8px;border-bottom:1px solid var(--line);font-weight:700}td{padding:8px;border-bottom:1px solid var(--line-soft)}tr:hover td{background:#ffffff06}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:800}.tag.buy{background:#0e2a2040;color:var(--green-2);border:1px solid #1fb57a55}.tag.sell{background:#2a141840;color:var(--red-2);border:1px solid #f24b5a55}.tag.neutral{background:#1a233350;color:var(--txt-3)}
+.strbar{height:6px;border-radius:4px;background:#1a2740;overflow:hidden;width:70px;display:inline-block;vertical-align:middle}.strbar i{display:block;height:100%;border-radius:4px}
+.sess{display:flex;gap:6px;flex-wrap:wrap}.sess .s{flex:1;min-width:75px;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}.sess .s.on{border-color:var(--green)}.sess .s small{color:var(--txt-3);font-size:9px}.sess .s b{display:block;font-size:12px;margin-top:2px}
+.flash-up{animation:flashUp 1.2s}.flash-down{animation:flashDown 1.2s}@keyframes flashUp{0%{background:rgba(52,211,153,.3)}100%{background:transparent}}@keyframes flashDown{0%{background:rgba(242,75,90,.3)}100%{background:transparent}}
+.market-closed-row{opacity:0.4}.market-closed-tag{background:#2a2a2a;color:var(--txt-3);padding:2px 6px;border-radius:4px;font-size:9px;margin-left:5px}
+.copy-card{border-radius:10px;padding:12px;background:linear-gradient(135deg,var(--bg-2),var(--bg-1));border:1px solid var(--line);border-left:3px solid var(--green)}.copy-card.sell{border-left-color:var(--red)}.copy-cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.copy-field{background:var(--bg-1);border-radius:6px;padding:6px;text-align:center}.copy-field small{display:block;color:var(--txt-3);font-size:8px}.copy-field b{font-size:12px}
+.btn{padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg-2);color:var(--txt);font-weight:700;font-size:12px;cursor:pointer}.btn.gold{background:var(--grad-gold);color:#1a1205;border:none}.btn.green{background:var(--green);color:#031a10;border:none}.btn.danger{background:var(--red);color:#fff;border:none}
+.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.seg{display:inline-flex;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:3px}.seg button{background:none;border:none;color:var(--txt-2);padding:6px 12px;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer}.seg button.on{background:var(--grad-blue);color:#fff}
+.toggle{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--txt-2)}.switch{width:42px;height:22px;background:#22304d;border-radius:30px;position:relative;cursor:pointer;border:1px solid var(--line)}.switch.on{background:var(--green)}.switch::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px}.switch.on::after{transform:translateX(20px)}
+.bell{position:relative;cursor:pointer}.bell .badge{position:absolute;top:-5px;right:-5px;background:var(--gold);color:#1a1205;font-size:9px;font-weight:800;border-radius:999px;padding:1px 5px;display:none}.bell.ring .badge{display:block}
+.pw-container{position:relative;width:100%}.pw-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:18px;user-select:none;background:none;border:none;padding:4px}.pw-toggle:hover{color:var(--gold-2)}
+.forgot-link{color:var(--blue-2);cursor:pointer;font-size:11px;text-decoration:underline;float:right;margin-top:-4px}.forgot-link:hover{color:var(--gold-2)}
+.auth-banner{background:linear-gradient(90deg,#1a3a6e,#0f1c33);border:1px solid #2f7fe0;border-radius:10px;padding:9px 14px;font-size:12px;color:#9fd0ff;margin-bottom:14px;display:none}.auth-banner .switch-link{font-weight:700}
+.disclaimer{background:linear-gradient(135deg,#3a1d12,#241208);border:1px solid #6b3a1e;border-radius:10px;padding:12px;font-size:11px;color:#ffcfb0}.disclaimer b{color:#ffb877}
+.owner-strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--txt-2)}.owner-strip .av{width:34px;height:34px;border-radius:50%;background:var(--grad-gold);display:flex;align-items:center;justify-content:center;color:#1a1205;font-weight:800}
+footer{margin-top:20px;text-align:center;color:var(--txt-3);font-size:11px;padding-top:14px;border-top:1px solid var(--line)}
+.user-pill{display:flex;align-items:center;gap:6px;cursor:pointer;padding:5px 10px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);font-size:12px;font-weight:600}.user-pill .av{width:22px;height:22px;border-radius:50%;background:var(--grad-gold);display:flex;align-items:center;justify-content:center;color:#1a1205;font-weight:800;font-size:10px}
+.modal-overlay{position:fixed;inset:0;background:rgba(2,6,15,.78);backdrop-filter:blur(4px);z-index:300;display:none;align-items:center;justify-content:center}.modal-overlay.show{display:flex}.modal{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:24px;max-width:340px;width:90%}.modal h2{color:var(--gold-2);margin-bottom:8px}.modal input{width:100%;background:var(--bg-1);border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--txt);font-size:14px;margin-bottom:8px}.modal .err{color:var(--red-2);font-size:11px;min-height:14px}.switch-link{color:var(--blue-2);cursor:pointer;text-decoration:underline}
+.calc-input{background:var(--bg-1);border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--txt);font-size:13px;width:100%;margin-bottom:6px}.calc-input:focus{outline:none;border-color:var(--gold)}.calc-result{background:var(--bg-1);border-radius:8px;padding:8px;text-align:center}.calc-result small{display:block;color:var(--txt-3);font-size:10px}
+.str-meter{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.str-bar-container{display:flex;align-items:center;gap:8px;font-size:12px}.str-bar-container .cur{font-weight:800;width:35px}.str-bar-bg{flex:1;height:20px;background:var(--bg-1);border-radius:6px;overflow:hidden}.str-bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:10px;font-weight:700;color:#fff}
+.pulse-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.pulse-item{background:var(--bg-1);border-radius:8px;padding:10px;text-align:center;border:1px solid var(--line)}.pulse-item .label{font-size:10px;color:var(--txt-3)}.pulse-item .value{font-size:20px;font-weight:800;margin-top:4px}
+.news-item{padding:8px;border-radius:8px;margin-bottom:6px;background:var(--bg-1);border-left:3px solid var(--blue-2);font-size:12px}.news-item .src{font-size:10px;color:var(--txt-3)}
+.econ-item{display:flex;justify-content:space-between;padding:6px;border-radius:6px;margin-bottom:4px;background:var(--bg-1);font-size:12px}.econ-time{font-weight:800;color:var(--gold-2);background:rgba(224,169,46,.1);padding:2px 8px;border-radius:4px}
+.notif-item{font-size:11px;display:flex;gap:5px;align-items:center;margin-bottom:3px}.notif-item .tag{font-size:8px;padding:1px 4px}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}.copy-cards-grid{grid-template-columns:repeat(2,1fr)}.pulse-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.g4,.g3,.g2,.copy-cards-grid,.pulse-grid,.str-meter{grid-template-columns:1fr}.topbar{flex-wrap:wrap}.brand .sub{display:none}}
+
+.tab-nav{display:flex;gap:4px;padding:0 22px;background:linear-gradient(180deg,#08111f,#0a142464);border-bottom:1px solid var(--line);position:sticky;top:57px;z-index:40;overflow-x:auto;backdrop-filter:blur(10px)}
+.tab-btn{padding:10px 18px;border:none;background:none;color:var(--txt-2);font-weight:700;font-size:13px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s}
+.tab-btn:hover{color:var(--txt)}
+.tab-btn.active{color:var(--gold-2);border-bottom-color:var(--gold)}
+.tab-page{display:none}
+.tab-page.active{display:block}
+
+
+.risk-dashboard{background:var(--bg-1);border-radius:10px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}
+.risk-badge{display:inline-block;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:800;margin:2px}
+.risk-badge.high{background:#2a141840;color:var(--red-2);border:1px solid #f24b5a55}
+.risk-badge.med{background:#2a241840;color:var(--amber);border:1px solid #F5A62355}
+.risk-badge.low{background:#0e2a2040;color:var(--green-2);border:1px solid #1fb57a55}
+.risk-badge.ob{background:#2a141840;color:var(--red-2);border:1px solid #f24b5a55}
+.risk-badge.os{background:#0e2a2040;color:var(--green-2);border:1px solid #1fb57a55}
+
+.tf-bar{display:flex;gap:4px;padding:6px 22px;background:var(--bg-1);border-bottom:1px solid var(--line);align-items:center}.tf-btn{padding:4px 10px;border:1px solid var(--line);background:var(--bg-2);color:var(--txt-2);border-radius:5px;font-size:11px;font-weight:700;cursor:pointer}.tf-btn.active{background:var(--grad-gold);color:#1a1205;border:none}
+
+.scan-status-bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:8px 22px;background:linear-gradient(90deg,var(--bg-1),var(--bg-2));border-bottom:1px solid var(--line);font-size:11px;color:var(--txt-2)}
+.ss-item{display:flex;align-items:center;gap:5px}
+.ss-item b{color:var(--txt-3);font-size:9px;text-transform:uppercase;letter-spacing:1px}
+.ss-dot{width:8px;height:8px;border-radius:50%;background:var(--amber);animation:pulse 2s infinite;transition:background .3s}
+.ss-dot.live{background:var(--green-2)}
+.ss-dot.stale{background:var(--red-2)}
+@media(max-width:680px){.scan-status-bar{font-size:10px;gap:10px;padding:6px 14px}}
+
+.pulse-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.pulse-stat{background:linear-gradient(135deg,var(--bg-2),var(--bg-1));border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;position:relative;overflow:hidden}
+.pulse-stat:before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad-gold);opacity:.5}
+.pulse-stat .lbl{font-size:9px;color:var(--txt-3);text-transform:uppercase;letter-spacing:1px}
+.pulse-stat .val{font-size:20px;font-weight:800;margin-top:4px}
+.pulse-period-btn{padding:4px 10px;border:1px solid var(--line);background:var(--bg-2);color:var(--txt-2);border-radius:5px;font-size:11px;cursor:pointer;font-weight:700}
+.pulse-period-btn.active{background:var(--grad-gold);color:#1a1205;border:none}
+.econ-countdown{background:linear-gradient(135deg,#1a3a6e33,#0f1c33);border:1px solid #2f7fe055;border-radius:10px;padding:14px;text-align:center;margin-bottom:10px}
+.econ-countdown .timer{font-size:28px;font-weight:900;color:var(--gold-2);font-variant-numeric:tabular-nums}
+.news-sentiment{display:inline-block;padding:2px 6px;border-radius:4px;font-size:9px;font-weight:800;margin-left:4px}
+.news-sentiment.bullish{background:#0e2a2040;color:var(--green-2)}
+.news-sentiment.bearish{background:#2a141840;color:var(--red-2)}
+.news-sentiment.neutral{background:#1a233350;color:var(--txt-3)}
+.corr-cell{width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;border-radius:4px}
+.compare-card{background:var(--bg-1);border-radius:10px;padding:14px;border:1px solid var(--line);border-top:3px solid var(--txt-3)}
+.compare-card.scalp{border-top-color:var(--gold)}
+.compare-card.spot{border-top-color:var(--blue-2)}
+.compare-card.ftmo{border-top-color:var(--red)}
+.compare-card h4{font-size:13px;margin-bottom:8px}
+.compare-card ul{list-style:none;padding:0;margin:0}
+.compare-card li{font-size:11px;color:var(--txt-2);padding:3px 0;border-bottom:1px solid #16223830}
+.compare-card li b{color:var(--txt)}
+.session-bar{display:flex;gap:3px;margin-top:6px}.session-block{flex:1;height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}.session-block.open{background:var(--green);color:#031a10}.session-block.closed{background:var(--bg-2);color:var(--txt-3)}
+@media(max-width:680px){.pulse-strip{grid-template-columns:repeat(2,1fr)}}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><img src="/static/logo.svg" alt="QUARSHFX"><div><div class="name"><b>QUARSH</b>FX</div><div class="sub">Intelligence</div></div></div>
+  <div class="spacer"></div>
+  <div class="pill" id="marketPill"><span class="dot gray"></span><span id="marketText">—</span></div>
+  <div class="pill"><span class="dot green"></span> Live Scan</div>
+  <div class="bell" id="bell" onclick="toggleBellPanel()" style="position:relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E0A92E" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="badge" id="bellBadge">0</span></div>
+  <div id="bellPanel" style="position:absolute;top:55px;right:80px;width:300px;max-height:320px;overflow-y:auto;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:12px;z-index:200;display:none;box-shadow:0 10px 40px rgba(0,0,0,.5)"><div style="font-size:12px;font-weight:800;color:var(--gold-2);margin-bottom:8px">🔔 Notifications</div><div id="bellPanelList" style="display:flex;flex-direction:column;gap:4px"><div class="muted" style="padding:8px;text-align:center;font-size:11px">No notifications yet</div></div></div>
+  <div class="user-pill" id="userPill" title="Click to Login"><div class="av" id="userAv">D</div><span id="userName">Demo</span></div>
+  <div class="clock"><div id="utcClock" class="mono">--:--:--</div><small style="color:var(--txt-3)">UTC</small></div>
+</div>
+<div class="wrap">
+  <div class="auth-banner" id="userBanner">🔐 You are in Demo mode. <span class="switch-link" onclick="openAuthModal('register')">Register</span> or <span class="switch-link" onclick="openAuthModal('login')">Login</span> for your own private trade ledger.</div>
+
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab('focus',this)">🎯 Focus</button>
+    <button class="tab-btn" onclick="switchTab('cfdftmo',this)">📊 CFD/FTMO</button>
+    <button class="tab-btn" onclick="switchTab('spot',this)">📈 Spot Trading</button>
+    <button class="tab-btn" onclick="switchTab('scalp',this)">⚡ Scalping</button>
+    <button class="tab-btn" onclick="switchTab('tools',this)">🛠 Tools</button>
+    <button class="tab-btn" onclick="switchTab('pulse',this)">📡 Pulse</button>
+    <button class="tab-btn" onclick="switchTab('main',this)">💼 Main</button>
+    <button class="tab-btn" onclick="switchTab('academy',this)">🎓 Academy</button>
+    <button class="tab-btn" onclick="switchTab('propfirm',this)">🏆 Prop Firm</button>
+    <button class="tab-btn" onclick="switchTab('stocks',this)">📈 Stocks</button>
+    <button class="tab-btn" onclick="switchTab('scanner',this)">🔍 Scanner</button>
+    <button class="tab-btn" onclick="switchTab('newstrade',this)">📰 News Trade</button>
+  </div>
+  <div class="tab-page" id="tab-academy">
+    <div class="card" style="margin-bottom:12px"><div class="h"><h3>🎓 QUARSHFX Trading Academy</h3></div>
+      <div style="padding:10px 0">
+        <h3 style="color:var(--gold-2);margin-bottom:8px;font-size:15px">📚 Forex Trading Basics</h3>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px">
+          <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line)"><b style="color:var(--green-2)">📈 What is Forex?</b><p style="font-size:12px;color:var(--txt-2);margin-top:4px">Forex (Foreign Exchange) is the global market for trading currencies. You buy one currency while selling another. The goal: profit from exchange rate changes.</p></div>
+          <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line)"><b style="color:var(--green-2)">💱 Currency Pairs</b><p style="font-size:12px;color:var(--txt-2);margin-top:4px">EUR/USD = Euro vs US Dollar. When you BUY EUR/USD, you expect the Euro to strengthen against the Dollar. The first currency is what you buy/sell.</p></div>
+          <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line)"><b style="color:var(--gold-2)">📊 Pips & Lots</b><p style="font-size:12px;color:var(--txt-2);margin-top:4px">A pip is the smallest price move (0.0001 for most pairs, 0.01 for JPY). 1 standard lot = 100,000 units. A 10-pip move on 1 lot EUR/USD = $100 profit/loss.</p></div>
+          <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line)"><b style="color:var(--red-2)">🛡️ Stop Loss & Take Profit</b><p style="font-size:12px;color:var(--txt-2);margin-top:4px">SL = auto-close if price goes against you (limits loss). TP = auto-close at your target profit. ALWAYS use SL. Never trade without it.</p></div>
+        </div>
+        <h3 style="color:var(--gold-2);margin-bottom:8px;font-size:15px">📈 Technical Indicators</h3>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px">
+          <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line)"><b style="color:var(--blue-2)">📊 RSI (0-100)</b><p style="font-size:12px;color:var(--txt-2);margin-top:4px">RSI > 70 = overbought (may fall). RSI < 30 = oversold (may rise). RSI near 50 = neutral. Our bot uses RSI to find entry timing.</p></div>
+          <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line)"><b style="color:var(--blue-2)">📈 EMA (Moving Average)</b><p style="font-size:12px;color:var(--txt-2);margin-top:4px">EMA9 > EMA21 = uptrend (BUY bias). EMA9 < EMA21 = downtrend (SELL bias). EMA50 vs EMA200 = macro trend direction.</p></div>
+          <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line)"><b style="color:var(--blue-2)">📊 MACD</b><p style="font-size:12px;color:var(--txt-2);margin-top:4px">MACD positive and rising = bullish momentum. MACD negative and falling = bearish momentum. Our bot checks MACD before trading.</p></div>
+          <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line)"><b style="color:var(--blue-2)">📐 ATR (Volatility)</b><p style="font-size:12px;color:var(--txt-2);margin-top:4px">ATR measures how much price moves per bar. Higher ATR = more volatile = wider stop loss needed. Our bot sizes SL/TP based on ATR.</p></div>
+        </div>
+        <h3 style="color:var(--gold-2);margin-bottom:8px;font-size:15px">🛡️ Risk Management</h3>
+        <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line);margin-bottom:10px">
+          <p style="font-size:13px;color:var(--txt-2)">Golden rules every trader must follow:</p>
+          <ul style="font-size:12px;color:var(--txt-2);margin:8px 0 0 20px;line-height:2">
+            <li><b>Never risk more than 2%</b> of your account on a single trade</li>
+            <li><b>Always use a Stop Loss</b> — no exceptions</li>
+            <li><b>Target 1:1.5 or better R:R</b> — risk $1 to make $1.50+</li>
+            <li><b>Max 2-3 open positions</b> at a time</li>
+            <li><b>Daily loss limit</b> — stop trading after losing 5% in one day</li>
+            <li><b>Don't chase losses</b> — if you lose 3 in a row, take a break</li>
+            <li><b>Trade with the trend</b> — the trend is your friend</li>
+            <li><b>Avoid trading around major news</b> — volatility spikes can hit your SL</li>
+          </ul>
+        </div>
+        <div class="disclaimer" style="margin-top:10px"><b>⚠ This academy is educational only. Trading carries substantial risk of loss. Only trade with capital you can afford to lose. Past performance does NOT guarantee future results.</b></div>
+        <h3 style="color:var(--gold-2);margin-bottom:8px;font-size:15px;margin-top:20px">💱 Trading Types Explained</h3>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
+          <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line);border-top:3px solid var(--blue-2)"><b style="color:var(--blue-2)">📊 CFD / Traditional</b><p style="font-size:12px;color:var(--txt-2);margin-top:4px"><b>What it is:</b> Contract for Difference. You trade price movements without owning the asset. This is what MT4, MT5, FTMO, Exness, and OctaFX use.<br><br><b>How it works:</b> Open BUY 0.1 lot EUR/USD with SL and TP. Hold from minutes to weeks. Profit = price change × lot size.<br><br><b>Risk:</b> Can lose more than deposit (leverage). Requires SL discipline.<br><br><b>QUARSHFX tab:</b> 📈 Spot Advisor + 📊 Signals tab</p></div>
+          <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line);border-top:3px solid var(--gold-2)"><b style="color:var(--gold-2)">⚡ Options (Fixed-Time)</b><p style="font-size:12px;color:var(--txt-2);margin-top:4px"><b>What it is:</b> You predict if price goes UP (CALL) or DOWN (PUT) within a set time. Used by Deriv.<br><br><b>How it works:</b> Stake $10 on EUR/USD CALL for 15 min. If price is higher after 15 min, you win ~$18. If lower, you lose $10.<br><br><b>Risk:</b> Fixed — max loss = your stake only. No leverage risk.<br><br><b>QUARSHFX tab:</b> ⚡ Scalping tab (15-min auto-trade)</p></div>
+          <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line);border-top:3px solid var(--green-2)"><b style="color:var(--green-2)">🪙 Spot (Real Asset)</b><p style="font-size:12px;color:var(--txt-2);margin-top:4px"><b>What it is:</b> You buy and OWN the actual asset. Used by Binance, Coinbase for crypto.<br><br><b>How it works:</b> Buy 0.001 BTC at $62,000. You OWN it. Sell whenever you want — hours, days, or years later.<br><br><b>Risk:</b> Price can crash to zero. No leverage. You only lose what you invested.<br><br><b>QUARSHFX:</b> Binance bridge (crypto auto-trade)</p></div>
+        </div>
+        <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line);margin-bottom:10px"><b style="color:var(--gold-2)">📋 Quick Comparison</b><table style="font-size:11px;width:100%;margin-top:6px"><thead><tr><th>Feature</th><th>CFD (MT4/MT5)</th><th>Options (Deriv)</th><th>Spot (Binance)</th></tr></thead><tbody><tr><td>Position</td><td>Held until you close</td><td>Auto-closes at expiry</td><td>Held until you sell</td></tr><tr><td>Duration</td><td>Your choice</td><td>Fixed (15 min)</td><td>Your choice</td></tr><tr><td>Profit</td><td>Unlimited</td><td>Fixed payout</td><td>Unlimited</td></tr><tr><td>Max Loss</td><td>Can exceed deposit</td><td>Stake only</td><td>Investment only</td></tr><tr><td>SL/TP</td><td>Yes (price levels)</td><td>No (time-based)</td><td>Optional</td></tr><tr><td>Leverage</td><td>Yes (risky)</td><td>No</td><td>No</td></tr><tr><td>Platforms</td><td>FTMO, MT4, MT5</td><td>Deriv</td><td>Binance</td></tr></tbody></table></div>
+        <h3 style="color:var(--gold-2);margin-bottom:8px;font-size:15px;margin-top:20px">🧠 V2 Strategy Engine — 6-Layer Confluence (LIVE)</h3>
+        <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line);margin-bottom:10px">
+          <p style="font-size:12px;color:var(--txt-2)">Every signal is the weighted vote of <b>6 independent analysis layers</b>. No single indicator decides — a trade only fires when multiple layers agree. This is how institutions trade: <b>confluence</b>.</p>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px">
+            <div style="background:var(--bg-2);border-radius:6px;padding:8px"><b style="color:var(--blue-2)">Layer 1 · Technical</b><p style="font-size:11px;color:var(--txt-3);margin-top:2px">EMA stack (9/21/50/200), RSI, MACD, Bollinger, Stochastic, candle patterns</p></div>
+            <div style="background:var(--bg-2);border-radius:6px;padding:8px"><b style="color:var(--green-2)">Layer 2 · Market Structure</b><p style="font-size:11px;color:var(--txt-3);margin-top:2px">Regime detection (TRENDING / RANGING / VOLATILE / BREAKOUT) + Break of Structure</p></div>
+            <div style="background:var(--bg-2);border-radius:6px;padding:8px"><b style="color:var(--cyan)">Layer 3 · Smart Money (SMC)</b><p style="font-size:11px;color:var(--txt-3);margin-top:2px">Order Blocks, Fair Value Gaps, liquidity sweeps, premium/discount, OTE (professional package)</p></div>
+            <div style="background:var(--bg-2);border-radius:6px;padding:8px"><b style="color:var(--gold-2)">Layer 4 · Fundamentals</b><p style="font-size:11px;color:var(--txt-3);margin-top:2px">Crypto Fear &amp; Greed Index, central-bank rate differentials, sentiment</p></div>
+            <div style="background:var(--bg-2);border-radius:6px;padding:8px"><b style="color:var(--green-2)">Layer 5 · Machine Learning</b><p style="font-size:11px;color:var(--txt-3);margin-top:2px">XGBoost / Random-Forest probability trained on 6,600+ real candles</p></div>
+            <div style="background:var(--bg-2);border-radius:6px;padding:8px"><b style="color:var(--violet)">Layer 6 · Advanced (display)</b><p style="font-size:11px;color:var(--txt-3);margin-top:2px">RSI divergence + Fibonacci golden-zone (shown on cards as 📈 BullDiv / 📍 FibZone)</p></div>
+          </div>
+        </div>
+        <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line);margin-bottom:10px">
+          <b style="color:var(--gold-2)">🎯 Risk:Reward &amp; Trade Management (1:1 proven)</b>
+          <p style="font-size:12px;color:var(--txt-2);margin-top:4px">A real 6-month, 9,400-trade backtest on live 15-minute data proved the <b>1:1 R:R</b> setting is the profitable zone. The bot banks the win at the 1R target (TP1). Manual traders can hold to <b>TP2 (2R)</b> or <b>TP3 (3R)</b>. SL is ATR-based with a minimum 0.3% protection. Adaptive parameters per asset class (forex / metal / crypto).</p>
+        </div>
+        <div style="background:linear-gradient(135deg,#0e2a2040,#1a233350);border:1px solid var(--green);border-radius:8px;padding:12px;margin-bottom:10px">
+          <b style="color:var(--green-2)">🏆 Proven Pairs (real-data edge — auto-trade eligible)</b>
+          <p style="font-size:12px;color:var(--txt-2);margin-top:4px">The bot only auto-trades pairs with a verified statistical edge (60-day, 1,000+ trades each):</p>
+          <table style="font-size:11px;width:100%;margin-top:6px"><thead><tr><th>Pair</th><th>Win Rate</th><th>Net R</th><th>Profit Factor</th><th>Status</th></tr></thead><tbody>
+            <tr><td><b>USD/CAD</b></td><td>54.7%</td><td style="color:var(--green-2)">+80.4</td><td style="color:var(--green-2)">1.24</td><td>✅ Best</td></tr>
+            <tr><td><b>XAG/USD</b></td><td>52.2%</td><td style="color:var(--green-2)">+54.0</td><td style="color:var(--green-2)">1.11</td><td>✅ Strong</td></tr>
+            <tr><td><b>USD/CHF</b></td><td>51.1%</td><td style="color:var(--green-2)">+4.0</td><td>1.01</td><td>✅ Marginal</td></tr>
+            <tr><td>EUR/USD</td><td>47.0%</td><td style="color:var(--red-2)">-70.4</td><td style="color:var(--red-2)">0.86</td><td>❌ Excluded</td></tr>
+            <tr><td>USD/JPY · AUD/USD</td><td>48-50%</td><td style="color:var(--red-2)">negative</td><td>&lt;1.0</td><td>❌ Excluded</td></tr>
+          </tbody></table>
+          <p style="font-size:10px;color:var(--txt-3);margin-top:6px">All excluded pairs still scan &amp; display for manual copying — only automated entries are blocked.</p>
+        </div>
+        <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line);margin-bottom:16px">
+          <b style="color:var(--gold-2)">⬆️ V2 vs V1 — what's new</b>
+          <table style="font-size:11px;width:100%;margin-top:6px"><thead><tr><th>Feature</th><th>V1 (legacy)</th><th>V2 (current)</th></tr></thead><tbody>
+            <tr><td>Architecture</td><td>Single blended scorecard</td><td><b>6 independent voting layers</b></td></tr>
+            <tr><td>Direction logic</td><td>Indicators summed</td><td>Weighted majority + min 2-layer alignment</td></tr>
+            <tr><td>Params</td><td>One-size-fits-all</td><td><b>Adaptive per asset class</b></td></tr>
+            <tr><td>SMC</td><td>Hand-rolled</td><td>Professional smartmoneyconcepts package</td></tr>
+            <tr><td>Validation</td><td>Unverified</td><td><b>Backtested 9,400 real trades</b></td></tr>
+            <tr><td>R:R</td><td>1:1.5 (losing)</td><td><b>1:1 proven profitable</b></td></tr>
+          </tbody></table>
+          <p style="font-size:10px;color:var(--txt-3);margin-top:6px">V1 remains as the automatic fallback engine and still powers the Scalping &amp; Spot tabs.</p>
+        </div>
+        <h3 style="color:var(--gold-2);margin-bottom:8px;font-size:15px;margin-top:20px">🧠 Additional Techniques</h3>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px">
+          <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line)"><b style="color:var(--green-2)">📊 Market Regime Detection</b><p style="font-size:12px;color:var(--txt-2);margin-top:4px">The bot detects which market regime is active and applies the correct strategy:<br>• <b style="color:var(--green-2)">TRENDING</b> → Momentum (follow the trend)<br>• <b style="color:var(--blue-2)">RANGING</b> → Mean Reversion (fade extremes)<br>• <b style="color:var(--gold-2)">BREAKOUT</b> → Breakout (catch explosions)<br>This is how hedge funds trade — different strategy for different market conditions.</p></div>
+          <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line)"><b style="color:var(--cyan)">🤖 XGBoost Machine Learning</b><p style="font-size:12px;color:var(--txt-2);margin-top:4px">The bot uses XGBoost (gradient boosting) trained on ~9,000 real candles to predict price direction. It captures non-linear patterns like "RSI > 70 is bearish UNLESS price is at support AND trend is up." Shows ML confidence % on each signal when it agrees with the trend.</p></div>
+          <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line)"><b style="color:var(--gold-2)">⭐ A+/A/B/C Signal Grading</b><p style="font-size:12px;color:var(--txt-2);margin-top:4px">Every signal is graded against professional criteria. <b style="color:var(--green-2)">A+</b> = elite setup (all factors aligned). <b style="color:var(--gold-2)">A</b> = good setup. <b style="color:var(--amber)">B</b> = marginal. <b style="color:var(--txt-3)">C</b> = don't trade. Only trade A+ and A signals with real money.</p></div>
+          <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line)"><b style="color:var(--violet)">🔗 Pairs Divergence</b><p style="font-size:12px;color:var(--txt-2);margin-top:4px">When correlated pairs (EUR/USD & GBP/USD = 85% correlation) move in opposite directions, the bot detects divergence and boosts signals expecting convergence. Professional pairs trading technique.</p></div>
+          <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line)"><b style="color:var(--blue-2)">🔄 Mean Reversion</b><p style="font-size:12px;color:var(--txt-2);margin-top:4px">In ranging markets, when price stretches too far from its average (Z-score > 2), the bot predicts a snap-back. Catches setups that pure momentum strategies completely miss.</p></div>
+          <div style="background:var(--bg-1);border-radius:8px;padding:12px;border:1px solid var(--line)"><b style="color:var(--gold-2)">💥 Dynamic Breakout Detection</b><p style="font-size:12px;color:var(--txt-2);margin-top:4px">When price breaks out of a consolidation range with momentum confirmation, the bot catches the explosive move. Filters false breakouts using EMA alignment + MACD direction.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-page" id="tab-propfirm">
+<!-- v120 CHALLENGE TRACKER — protects a paid prop firm account -->
+<div class="card" style="margin-bottom:12px;border:1px solid var(--gold);background:linear-gradient(135deg,var(--bg-0),var(--bg-1))">
+  <div class="h"><h3>🛡 Challenge Tracker</h3><span class="muted" style="font-size:10px">Funding Pips / FTMO rules engine</span></div>
+  <div id="challengeBody"><div class="muted" style="padding:10px;text-align:center">Loading challenge…</div></div>
+</div>
+    <div class="card" style="margin-bottom:12px;border:1px solid var(--gold);background:linear-gradient(135deg,var(--bg-0),var(--bg-1))">
+      <div class="h"><h3>🏆 Prop Firm Trading Terminal</h3><span class="muted" id="pfTime" style="font-size:10px">—</span></div>
+      <div id="pfOverall" style="padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13px;font-weight:700"></div>
+      <div id="pfCards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px"><div class="muted" style="grid-column:1/-1;padding:20px;text-align:center">Loading prop firm signals...</div></div>
+    </div>
+    <div class="card" style="margin-bottom:12px;border-left:3px solid var(--gold)">
+      <div class="h"><h3>📋 Prop Firm Trading Rules</h3></div>
+      <div style="font-size:12px;color:var(--txt-2);line-height:2">
+        <b style="color:var(--gold-2)">1. Only trade these 3 pairs:</b> GBP/USD (pullback), USD/JPY (market), XAG/USD (pullback)<br>
+        <b style="color:var(--gold-2)">2. Only A+/A grade signals:</b> Skip anything below A grade — no exceptions<br>
+        <b style="color:var(--gold-2)">3. Pullback pairs (GBP/USD, XAG/USD):</b> Place a <b>LIMIT ORDER</b> at the ⭐ price — don't chase<br>
+        <b style="color:var(--gold-2)">4. Market pair (USD/JPY):</b> Enter at <b>MARKET</b> when the signal fires<br>
+        <b style="color:var(--gold-2)">5. Risk 1% per trade</b> on a $100k account = 1 standard lot<br>
+        <b style="color:var(--gold-2)">6. Max 2-3 trades per day</b> — quality over quantity<br>
+        <b style="color:var(--gold-2)">7. Close at TP1</b> — take the win, don't be greedy<br>
+        <b style="color:var(--gold-2)">8. Stop after 2 losses</b> in a row — protect your daily drawdown limit<br>
+        <b style="color:var(--red-2)">NEVER trade:</b> EUR/USD (loses), XAU/USD (breakeven), crypto (not on prop firms)
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-page" id="tab-newstrade">
+    <div class="card" style="margin-bottom:12px;border:1px solid var(--gold);background:linear-gradient(135deg,var(--bg-0),var(--bg-1))">
+      <div class="h"><h3>📰 News Trading Intelligence</h3><span class="muted" id="ntTime" style="font-size:10px">—</span></div>
+      <div id="ntOverall" style="padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13px;font-weight:700"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+        <div><div style="font-size:10px;color:var(--txt-3);margin-bottom:6px">💪 CURRENCY SENTIMENT (from live news)</div><div id="ntSentiment" style="display:flex;flex-wrap:wrap;gap:4px"></div></div>
+        <div><div style="font-size:10px;color:var(--txt-3);margin-bottom:6px">📅 UPCOMING HIGH-IMPACT EVENTS</div><div id="ntEvents"></div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:12px;border-left:3px solid var(--green)">
+      <div class="h"><h3>🟢 ALIGNED SIGNALS (news + technicals agree — TRADE THESE)</h3><span class="muted" style="font-size:10px">Highest conviction</span></div>
+      <div id="ntAligned" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"><div class="muted" style="grid-column:1/-1;padding:14px;text-align:center">Loading...</div></div>
+    </div>
+    <div class="card" style="margin-bottom:12px;border-left:3px solid var(--red)">
+      <div class="h"><h3>🔴 CONFLICTING (news vs technicals — DO NOT TRADE)</h3><span class="muted" style="font-size:10px">Avoid these</span></div>
+      <div id="ntConflicting" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px"><div class="muted" style="grid-column:1/-1;padding:10px;text-align:center">Loading...</div></div>
+    </div>
+  </div>
+
+  <div class="tab-page" id="tab-scanner">
+    <div class="card" style="margin-bottom:12px;border-left:3px solid var(--cyan)">
+      <div class="h"><h3>🔍 Chart Scanner</h3><span class="muted" style="font-size:10px">Scan any symbol at any timeframe</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+        <select id="scanSymbol" class="calc-input" style="width:auto;min-width:120px">
+          <optgroup label="FOREX"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>USD/CHF</option><option>AUD/USD</option><option>USD/CAD</option></optgroup>
+          <optgroup label="METALS"><option>XAU/USD</option><option>XAG/USD</option></optgroup>
+          <optgroup label="CRYPTO"><option>BTC/USD</option><option>ETH/USD</option><option>SOL/USD</option><option>BNB/USD</option><option>XRP/USD</option><option>DOGE/USD</option></optgroup>
+          <optgroup label="STOCKS"><option>AAPL</option><option>TSLA</option><option>NVDA</option><option>MSFT</option><option>AMZN</option><option>GOOGL</option></optgroup>
+        </select>
+        <div class="seg" style="padding:2px">
+          <button class="tf-btn" onclick="setScanTf('5m',this)">5m</button>
+          <button class="tf-btn" onclick="setScanTf('15m',this)">15m</button>
+          <button class="tf-btn" onclick="setScanTf('30m',this)">30m</button>
+          <button class="tf-btn active" onclick="setScanTf('1h',this)">1H</button>
+          <button class="tf-btn" onclick="setScanTf('4h',this)">4H</button>
+          <button class="tf-btn" onclick="setScanTf('1d',this)">1D</button>
+        </div>
+        <button class="btn gold" id="scanBtn" style="font-size:12px">🔍 Scan</button>
+      </div>
+      <div id="scanResult"><div class="muted" style="padding:20px;text-align:center">Select a symbol and timeframe, then click Scan</div></div>
+    </div>
+  </div>
+
+  <div class="tab-page" id="tab-stocks">
+    <div class="card" style="margin-bottom:12px;border-left:3px solid var(--blue-2)">
+      <div class="h"><h3>📈 Stock Signals</h3><span class="muted" style="font-size:10px">AAPL · TSLA · NVDA · MSFT · AMZN · GOOGL — V2 engine, live Yahoo data</span></div>
+      <div class="muted" style="font-size:10px;margin-bottom:8px">US market hours: 9:30 AM - 4:00 PM ET (14:30-21:00 UTC). Signals use the same 6-layer V2 confluence engine as forex/crypto.</div>
+      <div id="stockCards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"><div class="muted" style="grid-column:1/-1;padding:20px;text-align:center">Loading stock signals...</div></div>
+    </div>
+  </div>
+
+  <div class="tab-page" id="tab-scalp">
+    <div class="card" style="margin-bottom:12px;border-left:3px solid var(--gold)"><div class="h"><h3>⚡ Scalping Advisor</h3><span class="pill" id="scalpAdvPill"><span class="dot gray"></span> Analyzing</span></div>
+      <div class="muted" style="font-size:10px;margin-bottom:8px">15-min directional momentum predictions. Auto-trades on Deriv when strength >= 65%. Only picks strong, non-risk signals.</div>
+      <div style="overflow-x:auto;margin-bottom:8px"><table style="font-size:11px;width:100%"><thead><tr><th>Asset</th><th>Signal</th><th>Str</th><th>RSI</th><th>Trend</th><th>Risk</th><th>Action</th></tr></thead><tbody id="scalpAdvBody"><tr><td colspan="7" class="muted" style="padding:8px;text-align:center">Scanning...</td></tr></tbody></table></div>
+    </div>
+    <div class="card" style="margin-bottom:12px;border-left:3px solid var(--gold)"><div class="h"><h3>⚡ Scalping Signals (15min)</h3><span class="pill" id="scalpPill2"><span class="dot gray"></span> <span id="scalpCount2">0</span> scalps</span></div>
+      <div class="muted" style="font-size:10px;margin-bottom:8px">Short-term 15-minute directional predictions. Click to copy trade details.</div>
+      <div id="scalpCards2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"><div class="muted" style="grid-column:1/-1;padding:14px;text-align:center">Scanning for scalps...</div></div>
+      <button class="btn gold" id="scalpCsvBtn" style="margin-top:8px;font-size:11px">💾 Export Scalps as CSV</button>
+    </div>
+  </div>
+
+  <div class="tab-page" id="tab-spot">
+    <div class="card" style="margin-bottom:12px;border-left:3px solid var(--blue-2)"><div class="h"><h3>📊 Spot Trading Advisor</h3><span class="pill" id="spotPill2"><span class="dot gray"></span> <span id="spotSummary2">Loading...</span></span></div>
+    <div class="card" style="margin-bottom:12px;border-left:3px solid var(--gold)"><div class="h"><h3>🏆 Best Trades Now</h3><span class="muted" style="font-size:10px">Top 3 highest-confidence signals</span></div>
+      <div id="bestTradesSpot" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px"><div class="muted" style="grid-column:1/-1;padding:10px;text-align:center">Loading best trades...</div></div>
+    </div>
+
+      <div class="muted" style="font-size:10px;margin-bottom:8px">Professional BUY/SELL/HOLD analysis. Click a row to copy trade details to your platform (FTMO, MT4, MT5).</div>
+      <div style="overflow-x:auto"><table style="font-size:11px;width:100%"><thead><tr><th>Asset</th><th>Advice</th><th>Conf</th><th>Entry</th><th>SL</th><th>TP1</th><th>TP2</th><th>TP3</th><th>Risk</th><th></th></tr></thead><tbody id="spotBody2"><tr><td colspan="10" class="muted" style="padding:8px;text-align:center">Analyzing markets...</td></tr></tbody></table></div>
+      <button class="btn gold" id="spotCsvBtn" style="margin-top:8px;font-size:11px">💾 Export All as CSV</button>
+    </div>
+  </div>
+
+  <div class="tab-page active" id="tab-focus">
+<!-- v118 FOCUS TAB — only the tradable pairs, everything needed to act -->
+<div id="focusGuard" style="margin-bottom:12px"></div>
+<div id="focusChallenge" style="margin-bottom:12px"></div>
+<div id="focusCorrelation" style="margin-bottom:12px"></div>
+<div class="card" style="margin-bottom:12px;border:1px solid var(--gold);background:linear-gradient(135deg,var(--bg-0),var(--bg-1))">
+  <div class="h"><h3>🎯 Trade Desk — only tradable pairs</h3><span class="muted" style="font-size:10px" id="focusEngineNote">mean-reversion engine</span></div>
+  <div id="focusRules" style="font-size:11px;color:var(--txt-2);line-height:1.8"></div>
+  <div style="display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap">
+    <span style="font-size:10px;color:var(--txt-3)">Account balance $</span>
+    <input class="calc-input" id="focusBalance" type="number" step="10" style="width:90px;padding:5px" placeholder="500">
+    <span style="font-size:10px;color:var(--txt-3)">Risk %</span>
+    <input class="calc-input" id="focusRisk" type="number" step="0.1" style="width:60px;padding:5px" placeholder="1">
+    <span style="font-size:10px;color:var(--txt-3)">→ lot size shows on each active card</span>
+  </div>
+</div>
+<div id="focusGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin-bottom:12px">
+  <div class="muted" style="grid-column:1/-1;padding:14px;text-align:center">Loading focus pairs…</div>
+</div>
+<div class="card" style="margin-bottom:12px"><div class="h"><h3>👀 Not tradable yet (paper only)</h3><span class="muted" style="font-size:10px">display on other tabs — do not risk money</span></div>
+  <div id="focusWatch" style="font-size:11px;color:var(--txt-3);line-height:1.7"></div>
+</div>
+</div>
+
+  <div class="tab-page" id="tab-cfdftmo">
+<!-- v116 LIVE GUARD BANNER (daily/weekly loss lockout / status strip) -->
+<div id="guardBanner" style="margin-bottom:12px"></div>
+<div class="row g4" style="margin-bottom:12px">
+    <div class="card"><div class="h"><h3>Balance</h3><span class="pill" id="modePill">DEMO</span></div><div class="kpi gold mono" id="kBalance">$10,000</div><div class="muted" id="kBalanceSub">Demo</div></div>
+    <div class="card"><div class="h"><h3>Net P&L</h3></div><div class="kpi mono" id="kPnl">$0.00</div><div class="muted" id="kPnlSub">0 trades</div></div>
+    <div class="card"><div class="h"><h3>Win Rate</h3></div><div class="kpi up mono" id="kWin">0%</div><div class="muted" id="kWinSub">0W/0L</div></div>
+    <div class="card"><div class="h"><h3>Open</h3></div><div class="kpi mono" id="kOpen">0</div><div class="muted">cap 6/day</div></div>
+  </div>
+    <div class="card" style="margin-bottom:12px;border-left:3px solid var(--gold)"><div class="h"><h3>🏆 Proven Pairs Performance</h3><span class="muted" style="font-size:10px">Live vs backtested edge</span></div><div id="provenPairsBody"><div class="muted" style="padding:8px;text-align:center">Loading proven pairs...</div></div></div>
+    <div class="risk-dashboard" id="riskDash"><div class="h"><h3 style="font-size:12px;color:var(--txt-2)">🛡 Risk Dashboard</h3></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px">
+      <div><div class="muted" style="font-size:10px">Market Risk Level</div><div id="riskLevel" style="font-size:16px;font-weight:800">—</div></div>
+      <div><div class="muted" style="font-size:10px">Overbought Pairs (avoid BUY)</div><div id="overboughtPairs" style="font-size:11px;margin-top:4px">—</div></div>
+      <div><div class="muted" style="font-size:10px">Oversold Pairs (avoid SELL)</div><div id="oversoldPairs" style="font-size:11px;margin-top:4px">—</div></div>
+    </div>
+    <div id="riskWarnings" style="margin-top:8px;font-size:11px"></div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px"><div class="ctrl">
+    <div class="seg" id="modeSeg"><button data-mode="demo" class="on">DEMO</button><button data-mode="live">LIVE</button></div>
+    <div class="toggle"><div class="switch" id="autoSwitch"></div><span>Auto</span></div>
+    <div class="toggle"><div class="switch on" id="tgSwitch"></div><span>TG</span></div>
+    <div class="toggle"><div class="switch on" id="waSwitch"></div><span>WA</span></div>
+    <div class="toggle"><div class="switch on" id="emSwitch"></div><span>Email</span></div>
+    <div class="spacer" style="flex:1"></div>
+    <button class="btn" id="rescanBtn">↻ Rescan</button>
+    <button class="btn danger" id="killBtn">■ STOP</button>
+  </div></div>
+  <div class="card" style="margin-bottom:12px"><div class="h"><h3>⚡ Market Pulse</h3></div>
+    <div class="pulse-grid">
+      <div class="pulse-item"><div class="label">Pairs Up</div><div class="value" id="pulseUp" style="color:var(--green-2)">0</div></div>
+      <div class="pulse-item"><div class="label">Pairs Down</div><div class="value" id="pulseDown" style="color:var(--red-2)">0</div></div>
+      <div class="pulse-item"><div class="label">Avg Str</div><div class="value" id="pulseAvg" style="color:var(--gold-2)">0%</div></div>
+      <div class="pulse-item"><div class="label">Strong</div><div class="value" id="pulseStrong" style="color:var(--green-2)">0</div></div>
+      <div class="pulse-item"><div class="label">Overbought</div><div class="value" id="pulseOB" style="color:var(--red-2)">0</div></div>
+      <div class="pulse-item"><div class="label">Oversold</div><div class="value" id="pulseOS" style="color:var(--green-2)">0</div></div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:12px"><div class="h"><h3>📋 Copy Cards</h3></div>
+    <div class="copy-cards-grid" id="copyCards"><div class="muted" style="grid-column:1/-1;padding:14px;text-align:center">Scanning...</div></div>
+  </div>
+  <!-- Best Pro Trades (A+ signals with entry points) -->
+  <div class="card" style="margin-bottom:12px;border-left:3px solid var(--green)"><div class="h"><h3>⭐ Best Pro Trades (A+ / A Grade)</h3><span class="pill" id="bestProPill"><span class="dot gray"></span> <span id="bestProCount">0</span> pro setups</span></div>
+    <div class="muted" style="font-size:10px;margin-bottom:8px">Elite setups only — trend aligned + structure confirmed + correct premium/discount zone + 1:2+ R:R. These are the best trades to enter manually or auto-trade.</div>
+    <div id="bestProCards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"><div class="muted" style="grid-column:1/-1;padding:14px;text-align:center">Scanning for A+ setups...</div></div>
+  </div>
+  <!-- Scalping Signals (15-min predictions) -->
+  <div class="card" style="margin-bottom:12px;border-left:3px solid var(--gold)"><div class="h"><h3>⚡ Scalping (15min)</h3><span class="pill" id="scalpPill"><span class="dot gray"></span> <span id="scalpCount">0</span></span></div>
+    <div style="display:flex;gap:6px;margin-bottom:8px;align-items:center"><span style="font-size:10px;color:var(--txt-3)">Strategy:</span><span style="font-size:10px;color:var(--gold-2);font-weight:700">15-min Momentum</span><span style="font-size:10px;color:var(--txt-3)">| Auto-trade:</span><span style="font-size:10px;color:var(--green-2);font-weight:700">ON (Deriv CALL/PUT)</span></div>
+    <div id="scalpGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div class="muted" style="grid-column:1/-1;padding:10px;text-align:center">Scanning for scalps...</div></div>
+    <div class="muted" style="margin-top:6px;font-size:10px">⚡ Short-term 15-min directional predictions. Bot auto-trades these on Deriv when strength >= 65%.</div>
+  </div>
+  <!-- FTMO Spot Advisor — professional BUY/SELL/HOLD analysis -->
+  <div class="card" style="margin-bottom:12px;border-left:3px solid var(--blue-2)"><div class="h"><h3>📊 Spot Advisor</h3><span class="pill" id="ftmoSpotPill"><span class="dot gray"></span> <span id="ftmoSpotSummary">Loading...</span></span></div>
+    <div class="muted" style="font-size:10px;margin-bottom:8px">Professional BUY/SELL/HOLD analysis with confidence, entry, SL, TP and risk score for every instrument.</div>
+    <div style="overflow-x:auto"><table style="font-size:11px;width:100%"><thead><tr><th>Asset</th><th>Advice</th><th>Conf</th><th>Entry</th><th>SL</th><th>TP1</th><th>Risk</th><th></th></tr></thead><tbody id="ftmoSpotBody"><tr><td colspan="8" class="muted" style="padding:8px;text-align:center">Analyzing markets...</td></tr></tbody></table></div>
+  </div>
+  </div>
+
+  <div class="tf-bar"><span style="font-size:10px;color:var(--txt-3);margin-right:6px">Timeframe:</span><button class="tf-btn" onclick="setTf('5m',this)">5m</button><button class="tf-btn" onclick="setTf('15m',this)">15m</button><button class="tf-btn" onclick="setTf('30m',this)">30m</button><button class="tf-btn active" onclick="setTf('1h',this)">1H</button><button class="tf-btn" onclick="setTf('4h',this)">4H</button><button class="tf-btn" onclick="setTf('1d',this)">1D</button><span id="tfLabel" style="font-size:10px;color:var(--gold-2);margin-left:8px">1H (default)</span></div>
+
+  <!-- LIVE SCAN STATUS BAR — always visible on every tab, shows auto-scan is running -->
+  <div class="scan-status-bar" id="scanStatusBar">
+    <div class="ss-item"><span class="ss-dot" id="ssDot"></span><span id="ssStatus">Starting...</span></div>
+    <div class="ss-item"><b>UTC</b> <span class="mono" id="ssClock">--:--:--</span></div>
+    <div class="ss-item"><b>Last Scan</b> <span class="mono" id="ssLastScan">—</span></div>
+    <div class="ss-item"><b>Scan Age</b> <span class="mono" id="ssAge">—</span></div>
+    <div class="ss-item"><b>Signals</b> <span class="mono" id="ssSigCount">—</span></div>
+    <div class="ss-item"><b>Quality</b> <button id="qualityToggle" class="tf-btn active" style="font-size:10px;padding:2px 8px" onclick="toggleQuality()">PRO (A+ only)</button></div>
+  </div>
+
+  <div class="tab-page" id="tab-tools">
+<!-- v116 LIVE GUARD — real-account protection panel -->
+<div class="card" style="margin-bottom:12px;border-left:3px solid var(--gold)"><div class="h"><h3>🛡 Live Guard — Real Account Protection</h3><span class="pill" id="guardPill"><span class="dot gray"></span> —</span></div>
+  <div id="liveGuardBody"><div class="muted" style="padding:10px;text-align:center">Loading Live Guard…</div></div>
+</div>
+<!-- v116 LIVE EDGE MONITOR — real signal outcomes vs backtest -->
+<div class="card" style="margin-bottom:12px;border-left:3px solid var(--green-2)"><div class="h"><h3>📊 Live Edge Monitor</h3><span class="muted" style="font-size:10px">every signal auto-tracked</span></div>
+  <div id="liveEdgeBody"><div class="muted" style="padding:10px;text-align:center">Collecting signal outcomes…</div></div>
+</div>
+<div class="card" style="margin-bottom:12px;border-left:3px solid var(--gold)"><div class="h"><h3>📊 Profit &amp; Loss Statement</h3><span class="muted" style="font-size:10px" id="pnlModeLabel">All</span></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+    <select id="pnlMode" class="calc-input" style="width:auto;padding:6px"><option value="all">All Trades</option><option value="demo">Demo</option><option value="live">Live</option></select>
+    <input id="pnlFrom" type="date" class="calc-input" style="width:auto;padding:6px" title="From date">
+    <input id="pnlTo" type="date" class="calc-input" style="width:auto;padding:6px" title="To date">
+    <button class="btn gold" id="pnlGenBtn" style="font-size:11px">Generate</button>
+    <button class="btn" id="pnlPdfBtn" style="font-size:11px">📄 PDF Statement</button>
+  </div>
+  <div class="pulse-strip" id="pnlSummary" style="grid-template-columns:repeat(5,1fr);margin-bottom:8px"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 2px">
+    <span class="muted" style="font-size:10px">📈 Equity Curve</span>
+    <div class="seg" style="padding:2px"><button id="pnlDailyBtn" class="on" style="font-size:10px;padding:3px 9px">Daily</button><button id="pnlWeeklyBtn" style="font-size:10px;padding:3px 9px">Weekly</button></div>
+  </div>
+  <div id="pnlChart" style="margin-bottom:10px;min-height:40px"></div>
+  <div style="overflow:auto;max-height:300px;border:1px solid var(--line);border-radius:6px"><table style="font-size:11px;width:100%"><thead style="position:sticky;top:0;z-index:2"><tr><th>Date</th><th>Symbol</th><th>Dir</th><th>Type</th><th>Debit</th><th>Credit</th><th>Balance</th></tr></thead><tbody id="pnlBody"><tr><td colspan="7" class="muted" style="padding:10px;text-align:center">Click Generate to load your P&amp;L statement</td></tr></tbody></table></div>
+</div>
+<div class="card" style="margin-bottom:12px"><div class="h"><h3>Bot Settings</h3></div>
+  <div style="font-size:11px;color:var(--txt-3);margin-bottom:8px" id="botStatus">Scanner: running | Mode: demo | Auto: off</div>
+  <div class="ctrl" style="margin-bottom:8px">
+    <button class="btn" id="rescanBtn2">Rescan Now</button>
+    <button class="btn" id="killBtn2">STOP ALL</button>
+    <button class="btn gold" id="manualTradeBtn2">Manual Trade</button>
+    <button class="btn danger" id="resetDemoBtn" style="font-size:10px">↺ Reset Demo</button>
+    <button class="btn" id="exportTradesBtn" style="font-size:10px">💾 CSV</button>
+    <button class="btn" id="reportBtn" style="font-size:10px">📄 PDF Report</button>
+    <div class="spacer" style="flex:1"></div>
+    <div class="toggle"><div class="switch" id="autoSwitch2"></div><span>Auto-Trade</span></div>
+  </div>
+  <div style="margin-top:6px;padding:6px 8px;border-radius:6px;border:1px solid var(--line);font-size:10px" id="drawdownBox">
+    <span class="muted">Risk Guard:</span> <span id="drawdownText">—</span>
+    <button class="btn" id="drawdownResetBtn" style="font-size:9px;padding:2px 6px;margin-left:6px;display:none">Reset Breaker</button>
+  </div>
+</div>
+<div class="card" style="margin-bottom:12px"><div class="h"><h3>AI Model</h3><span class="pill" id="mlPill"><span class="dot gray"></span> <span id="mlState">-</span></span></div>
+  <div class="row g3"><div><div class="muted">Samples</div><div class="kpi mono" style="font-size:14px" id="mlSamples">-</div></div><div><div class="muted">Acc</div><div class="kpi gold mono" style="font-size:14px" id="mlAcc">-</div></div></div>
+  <div style="display:flex;gap:6px;margin-top:6px"><button class="btn" id="mlTrainBtn" style="font-size:10px;padding:5px">Retrain</button><button class="btn" id="mlExplainBtn" style="font-size:10px;padding:5px">?</button></div>
+</div>
+<div class="card" style="margin-bottom:12px"><div class="h"><h3>Broker Connection</h3><span class="pill" id="brokerPill"><span class="dot gray"></span> <span id="brokerState">-</span></span></div>
+  <div class="row g3"><div><div class="muted">Env</div><div class="mono" id="brkEnv" style="font-size:12px;font-weight:700">-</div></div><div><div class="muted">Balance</div><div class="kpi gold mono" style="font-size:14px" id="brkBalance">-</div></div><div><div class="muted">P&L</div><div class="mono" id="brkPnl" style="font-size:12px">-</div></div></div>
+  <div id="brokerNotice" style="margin-top:6px;font-size:10px"></div>
+  <div style="display:flex;gap:6px;margin-top:4px"><button class="btn" id="brkRefresh" style="font-size:10px;padding:5px">Sync</button><button class="btn" id="brkConfig" style="font-size:10px;padding:5px">Re-read</button></div>
+</div>
+<div class="card" style="margin-bottom:12px"><div class="h"><h3>Email &amp; Alerts</h3><span class="pill" id="emailPill"><span class="dot gray"></span> <span id="emailState">-</span></span></div>
+  <div style="display:flex;gap:6px">
+    <button class="btn gold" id="emailTestBtn" style="flex:1">📧 Test Email</button>
+    <button class="btn" id="telegramTestBtn" style="flex:1">📱 Test Telegram</button>
+    <button class="btn" id="digestTestBtn" style="flex:1">📬 Test Digest</button>
+  </div>
+  <div class="muted" style="margin:6px 0 3px">Dispatch Log:</div>
+  <div id="notifLog" style="max-height:80px;overflow:auto;display:flex;flex-direction:column;gap:2px"></div>
+</div>
+<div class="card" style="margin-bottom:12px"><div class="h"><h3>Registered Accounts</h3><span class="pill" id="acctPill"><span class="dot gray"></span> Loading</span></div>
+  <div style="overflow-x:auto"><table style="font-size:11px;width:100%"><thead><tr><th>Username</th><th>Email</th><th>Tier</th><th>Status</th></tr></thead><tbody id="acctBody"><tr><td colspan="4" class="muted" style="padding:6px;text-align:center">Owner only</td></tr></tbody></table></div>
+</div>
+<div class="card" style="margin-bottom:12px"><div class="h"><h3>Strength Meter</h3></div><div class="str-meter" id="strMeter"><div class="muted" style="padding:14px;text-align:center">Loading...</div></div><div id="bestPairs" style="margin-top:8px"></div></div>
+<div class="card" style="margin-bottom:12px"><div class="h"><h3>Fundamentals & Sentiment</h3><span class="pill" id="fundPill"><span class="dot gray"></span> —</span></div><div id="fundBody"><div class="muted" style="padding:10px;text-align:center">Loading...</div></div></div>
+<div class="card" style="margin-bottom:12px"><div class="h"><h3>Calculator</h3></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+    <select class="calc-input" id="calcSym"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>USD/CHF</option><option>AUD/USD</option><option>USD/CAD</option><option>XAU/USD</option><option>XAG/USD</option><option>BTC/USD</option><option>ETH/USD</option><option>SOL/USD</option></select>
+    <input class="calc-input" id="calcEntry" type="number" step="0.00001" placeholder="Entry">
+    <input class="calc-input" id="calcSL" type="number" step="0.00001" placeholder="SL">
+    <input class="calc-input" id="calcTP" type="number" step="0.00001" placeholder="TP">
+    <input class="calc-input" id="calcLot" type="number" step="0.01" value="0.10" placeholder="Lot">
+  </div>
+    <button class="btn gold" style="width:100%;margin-top:6px" id="calcBtn2">Calculate</button>
+  <div id="calcResult" style="margin-top:8px"></div>
+</div>
+<div class="row g2" style="margin-bottom:12px">
+  <div class="card"><div class="h"><h3>News</h3><span class="pill"><span class="dot green"></span> Live</span></div><div id="newsFeed" style="max-height:180px;overflow:auto"><div class="muted">Loading...</div></div></div>
+  <div class="card"><div class="h"><h3>Calendar</h3><span class="muted">48h</span></div><div id="econCalendar" style="max-height:180px;overflow:auto"><div class="muted">Loading...</div></div></div>
+</div>
+</div>
+
+  <div class="tab-page" id="tab-pulse">
+
+<!-- LIVE TRADING ADVISOR -->
+<div class="card" style="margin-bottom:12px;border:1px solid var(--gold-2);background:linear-gradient(135deg,var(--bg-0),var(--bg-1))">
+  <div class="h"><h3>🎯 Live Trading Advisor</h3><span id="advisorTime" class="muted" style="font-size:10px">—</span></div>
+  <div id="advisorBody" style="padding:4px 0"><div class="muted" style="padding:10px;text-align:center">Loading live advisor...</div></div>
+</div>
+
+<!-- 1. ACCOUNT P&L STRIP -->
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+  <div style="font-size:13px;color:var(--gold-2);font-weight:800">💰 Account P&L</div>
+  <div style="display:flex;gap:4px" id="pulsePeriodBtns">
+    <button class="pulse-period-btn active" onclick="setPulsePeriod('daily',this)">Daily</button>
+    <button class="pulse-period-btn" onclick="setPulsePeriod('weekly',this)">Weekly</button>
+    <button class="pulse-period-btn" onclick="setPulsePeriod('monthly',this)">Monthly</button>
+  </div>
+</div>
+<div class="pulse-strip" id="pulsePnlStrip">
+  <div class="pulse-stat"><div class="lbl">Equity</div><div class="val mono gold" id="pEquity">$10,000</div></div>
+  <div class="pulse-stat"><div class="lbl">Balance</div><div class="val mono" id="pBalance">$10,000</div></div>
+  <div class="pulse-stat"><div class="lbl">Floating P&L</div><div class="val mono" id="pFloating">$0.00</div></div>
+  <div class="pulse-stat"><div class="lbl">Win Rate</div><div class="val mono" id="pWinRate" style="color:var(--green-2)">0%</div></div>
+  <div class="pulse-stat"><div class="lbl">Profit Factor</div><div class="val mono" id="pProfitFactor" style="color:var(--gold-2)">—</div></div>
+</div>
+
+<!-- 2. ECONOMIC CALENDAR + COUNTDOWN -->
+<div class="card" style="margin-bottom:12px;border-left:3px solid var(--blue-2)">
+  <div class="h"><h3>📅 Economic Calendar</h3><span class="pill" id="econCount">0 upcoming</span></div>
+  <div class="econ-countdown" id="nextEventBox">
+    <div style="font-size:11px;color:var(--txt-3);margin-bottom:4px">Next High-Impact Event</div>
+    <div id="nextEventName" style="font-size:14px;font-weight:700;margin-bottom:4px">Loading...</div>
+    <div class="timer" id="countdownTimer">--:--:--</div>
+    <div id="nextEventDetail" style="font-size:10px;color:var(--txt-3);margin-top:4px"></div>
+  </div>
+  <div style="max-height:160px;overflow:auto" id="econList"><div class="muted" style="padding:8px;text-align:center">Loading events...</div></div>
+</div>
+
+<!-- 3. NEWS FEED WITH SENTIMENT -->
+<div class="card" style="margin-bottom:12px;border-left:3px solid var(--green-2)">
+  <div class="h"><h3>📰 News Feed</h3><div style="display:flex;gap:4px"><select id="newsFilter" style="background:var(--bg-2);color:var(--txt);border:1px solid var(--line);border-radius:5px;padding:3px 6px;font-size:10px"><option value="all">All Pairs</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="crypto">Crypto</option></select></div></div>
+  <div id="pulseNewsFeed" style="max-height:180px;overflow:auto"><div class="muted" style="padding:8px;text-align:center">Loading headlines...</div></div>
+</div>
+
+<!-- 4. TRADE-TYPE COMPARISON -->
+<div class="card" style="margin-bottom:12px">
+  <div class="h"><h3>⚖️ Trade-Type Rules Comparison</h3></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px">
+    <div class="compare-card scalp"><h4 style="color:var(--gold)">⚡ Scalping (Deriv)</h4>
+      <ul>
+        <li>Max daily DD: <b>Stake only ($10)</b></li>
+        <li>Max overall DD: <b>Account balance</b></li>
+        <li>Position size: <b>Fixed stake $10</b></li>
+        <li>Profit target: <b>~80% payout</b></li>
+        <li>News rules: <b>No restriction</b></li>
+        <li>Duration: <b>15 min fixed</b></li>
+        <li>Leverage: <b>None</b></li>
+      </ul>
+    </div>
+    <div class="compare-card spot"><h4 style="color:var(--blue-2)">📈 Spot (Binance)</h4>
+      <ul>
+        <li>Max daily DD: <b>100% (own funds)</b></li>
+        <li>Max overall DD: <b>Investment only</b></li>
+        <li>Position size: <b>$10 worth</b></li>
+        <li>Profit target: <b>Unlimited</b></li>
+        <li>News rules: <b>No restriction</b></li>
+        <li>Duration: <b>Hold indefinitely</b></li>
+        <li>Leverage: <b>None</b></li>
+      </ul>
+    </div>
+    <div class="compare-card ftmo"><h4 style="color:var(--red)">🏆 FTMO Challenge</h4>
+      <ul>
+        <li>Max daily DD: <b>5% of balance</b></li>
+        <li>Max overall DD: <b>10% of balance</b></li>
+        <li>Position size: <b>Min 0.01 lot</b></li>
+        <li>Profit target: <b>10% (Phase 1)</b></li>
+        <li>News rules: <b>No trading 2min before/after</b></li>
+        <li>Duration: <b>Max 30 days</b></li>
+        <li>Leverage: <b>1:100</b></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 5. WIDGETS ROW -->
+<div class="row g2" style="margin-bottom:12px">
+  <!-- Risk of the Day -->
+  <div class="card"><div class="h"><h3>⚠️ Risk-of-the-Day</h3></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
+      <div style="background:var(--bg-1);border-radius:8px;padding:10px;text-align:center;border:1px solid var(--line)">
+        <div class="muted" style="font-size:10px">Current Exposure</div>
+        <div class="kpi mono" id="riskExposure" style="font-size:18px;color:var(--amber)">$0</div>
+      </div>
+      <div style="background:var(--bg-1);border-radius:8px;padding:10px;text-align:center;border:1px solid var(--line)">
+        <div class="muted" style="font-size:10px">Max Allowed (5%)</div>
+        <div class="kpi mono" id="riskMax" style="font-size:18px;color:var(--red-2)">$500</div>
+      </div>
+    </div>
+    <div style="margin-top:8px"><div class="muted" style="font-size:10px">Risk Used</div><div style="height:10px;background:var(--bg-1);border-radius:5px;overflow:hidden;margin-top:4px"><div id="riskBar" style="height:100%;background:var(--grad-gold);width:0%;transition:width .5s"></div></div></div>
+    <div style="margin-top:6px;font-size:11px" id="riskStatus2">SAFE - Normal trading conditions</div>
+  </div>
+
+  <!-- Session Clock -->
+  <div class="card"><div class="h"><h3>🕐 Session Clock</h3></div>
+    <div id="pulseSessions" style="margin-top:6px"></div>
+    <div class="session-bar" id="pulseSessionBar"></div>
+    <div style="margin-top:8px;font-size:10px;color:var(--txt-3)" id="pulseOverlap">Checking overlaps...</div>
+  </div>
+</div>
+
+<div class="row g2" style="margin-bottom:12px">
+  <!-- Correlation Matrix -->
+  <div class="card"><div class="h"><h3>🔗 Correlation Matrix</h3><span class="muted" style="font-size:10px">Open positions</span></div>
+    <div id="corrMatrix" style="display:flex;flex-wrap:wrap;gap:3px;margin-top:6px;justify-content:center"><div class="muted" style="padding:10px;text-align:center;width:100%">No open positions to correlate</div></div>
+    <div class="muted" style="font-size:10px;margin-top:6px">Red = high correlation (doubled risk). Green = low correlation (diversified).</div>
+  </div>
+
+  <!-- Broker Health -->
+  <div class="card"><div class="h"><h3>🏥 Account Health</h3></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px" id="healthGrid">
+      <div style="background:var(--bg-1);border-radius:8px;padding:10px;border:1px solid var(--line)"><div class="muted" style="font-size:10px">Margin Level</div><div class="kpi mono" id="healthMargin" style="font-size:14px;color:var(--green-2)">—</div></div>
+      <div style="background:var(--bg-1);border-radius:8px;padding:10px;border:1px solid var(--line)"><div class="muted" style="font-size:10px">Free Margin</div><div class="kpi mono" id="healthFree" style="font-size:14px;color:var(--green-2)">—</div></div>
+      <div style="background:var(--bg-1);border-radius:8px;padding:10px;border:1px solid var(--line)"><div class="muted" style="font-size:10px">Leverage Used</div><div class="kpi mono" id="healthLeverage" style="font-size:14px;color:var(--gold-2)">—</div></div>
+      <div style="background:var(--bg-1);border-radius:8px;padding:10px;border:1px solid var(--line)"><div class="muted" style="font-size:10px">Open Positions</div><div class="kpi mono" id="healthPositions" style="font-size:14px">0</div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="tab-page" id="tab-main">
+<!-- MAIN OVERVIEW: All trade types in one view -->
+<div style="margin-bottom:12px;padding:10px;background:var(--bg-1);border-radius:10px;border:1px solid var(--line)">
+  <div style="font-size:13px;color:var(--gold-2);font-weight:800;margin-bottom:8px">🎯 Main Overview — All Trade Types</div>
+  <div style="font-size:10px;color:var(--txt-3);margin-bottom:10px">Live signals from all strategies. Copy any card to trade on FTMO, MT4, MT5, Deriv or Binance.</div>
+  <div id="mainCopyCards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px"><div class="muted" style="grid-column:1/-1;padding:10px;text-align:center">Loading live signals...</div></div>
+  <button class="btn gold" id="mainCsvBtn" style="font-size:11px">💾 Export All Signals (CSV)</button>
+</div>
+<!-- Scalping Quick View -->
+<div class="card" style="margin-bottom:12px;border-left:3px solid var(--gold)"><div class="h"><h3>⚡ Top Scalps (15min)</h3><span class="pill" id="mainScalpPill"><span class="dot gray"></span> 0</span></div>
+  <div id="mainScalpGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"><div class="muted" style="grid-column:1/-1;padding:8px;text-align:center">Scanning...</div></div>
+</div>
+<!-- Spot Quick View -->
+<div class="card" style="margin-bottom:12px;border-left:3px solid var(--blue-2)"><div class="h"><h3>📊 Top Spot Recommendations</h3><span class="pill" id="mainSpotPill"><span class="dot gray"></span> Loading</span></div>
+  <div style="overflow-x:auto"><table style="font-size:11px;width:100%"><thead><tr><th>Asset</th><th>Advice</th><th>Conf</th><th>Entry</th><th>SL</th><th>TP1</th><th>Risk</th><th></th></tr></thead><tbody id="mainSpotBody"><tr><td colspan="8" class="muted" style="padding:6px;text-align:center">Analyzing...</td></tr></tbody></table></div>
+</div>
+
+<div class="row g4" style="margin-bottom:12px">
+    <div class="card"><div class="h"><h3>🔥 Strong Signals</h3></div><div id="strongFeed" style="min-height:50px"></div></div>
+    <div class="card"><div class="h"><h3>Open Positions</h3></div><div style="overflow-x:auto"><table><thead><tr><th>Sym</th><th>Dir</th><th>Entry</th><th>SL</th><th>TP1</th><th></th></tr></thead><tbody id="openBody"><tr><td colspan="6" class="muted" style="padding:8px;text-align:center">None</td></tr></tbody></table></div></div>
+    <div class="card"><div class="h"><h3>Performance</h3></div><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:10px"><div style="flex:1"><div class="muted">Profit</div><div class="kpi up mono" style="font-size:14px" id="rGross">$0</div></div><div style="flex:1"><div class="muted">Loss</div><div class="kpi down mono" style="font-size:14px" id="rLoss">$0</div></div></div><div><div class="muted">Total Trades</div><div class="kpi mono" style="font-size:14px" id="rTotal">0</div></div><div><div class="muted">Risk: <span id="riskStatus" style="color:var(--green-2)">SAFE</span></div><div class="muted" id="consecLoss">0 losses</div></div></div></div>
+    <div class="card"><div class="h"><h3>Broker Positions</h3></div><div id="brokerTrades" style="min-height:40px"><div class="muted">No broker</div></div></div>
+  </div>
+  <div class="row g2" style="margin-bottom:12px">
+    <div class="card"><div class="h"><h3>📈 Equity Curve</h3><span class="pill" id="dbPill"><span class="dot gray"></span> <span id="dbState">—</span></span></div><div id="equityChart" style="height:80px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--line);padding-bottom:3px"></div><div class="muted" style="margin-top:4px" id="equityMeta">No trades yet</div></div>
+    <div class="card"><div class="h"><h3>🧾 Trade History</h3></div><div style="overflow-x:auto"><table><thead><tr><th>Sym</th><th>Dir</th><th>P&L</th><th>Mode</th><th>Time</th></tr></thead><tbody id="historyBody"><tr><td colspan="5" class="muted" style="padding:8px;text-align:center">No history</td></tr></tbody></table></div></div>
+  </div>
+  <!-- Spot Trading Advisor -->
+  <div class="card" style="margin-bottom:12px;border-left:3px solid var(--blue-2)"><div class="h"><h3>📊 Spot Advisor</h3><span class="pill" id="spotPill"><span class="dot gray"></span> <span id="spotSummary">Loading...</span></span></div>
+    <div class="muted" style="font-size:10px;margin-bottom:8px">Professional BUY/SELL/HOLD analysis with entry, SL, TP + risk score. Refreshes every 30s.</div>
+    <div style="overflow-x:auto"><table style="font-size:11px;width:100%"><thead><tr><th>Asset</th><th>Advice</th><th>Conf</th><th>Entry</th><th>SL</th><th>TP1</th><th>Risk</th><th>Key Factors</th></tr></thead><tbody id="spotBody"><tr><td colspan="8" class="muted" style="padding:8px;text-align:center">Analyzing...</td></tr></tbody></table></div>
+  </div>
+  <div class="card" style="margin-bottom:12px"><div class="h"><h3>🔬 Strategy Backtest</h3><span class="pill" id="btPill"><span class="dot gray"></span> <span id="btState">not run</span></span></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+      <select id="btMinStr" style="background:var(--bg-2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:4px"><option value="50">50%</option><option value="55" selected>55%</option><option value="60">60%</option><option value="65">65%</option></select>
+      <select id="btRisk" style="background:var(--bg-2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:4px"><option value="1">1%</option><option value="2" selected>2%</option><option value="3">3%</option></select>
+      <button class="btn gold" id="btRunBtn">▶ Run Backtest</button>
+      <button class="btn" id="wfRunBtn" style="background:var(--bg-2);border:1px solid var(--gold);color:var(--gold-2)">🛡 Validate (Anti-Overfit)</button>
+    </div>
+    <div id="btContent"><div class="muted" style="padding:12px;text-align:center">Run a backtest to see performance.</div></div>
+    <div id="wfContent" style="margin-top:12px;display:none"></div>
+  </div>
+  <div class="card" style="margin-bottom:12px"><div class="h"><h3>💳 Subscription</h3><span class="pill" id="tierPill"><span class="dot gray"></span> <span id="tierLabel">Free</span></span></div>
+    <div id="tierInfo" style="font-size:12px;color:var(--txt-2);margin-bottom:10px">Register to unlock alerts, backtesting &amp; more.</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+      <div style="border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center"><b style="font-size:12px">Starter</b><div class="muted">Free</div><button class="btn" style="width:100%;margin-top:6px;font-size:10px;padding:5px" data-tier="free">Active</button></div>
+      <div style="border:1px solid var(--gold);border-radius:8px;padding:10px;text-align:center;background:rgba(224,169,46,.05)"><b style="font-size:12px;color:var(--gold-2)">Pro Trader</b><div class="muted">$30/mo</div><button class="btn gold" style="width:100%;margin-top:6px;font-size:10px;padding:5px" data-tier="pro" onclick="startPayment('pro')">Pay $30</button></div>
+      <div style="border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center"><b style="font-size:12px">Elite</b><div class="muted">$50/mo</div><button class="btn" style="width:100%;margin-top:6px;font-size:10px;padding:5px" data-tier="elite" onclick="startPayment('elite')">Pay $50</button></div>
+    </div>
+    <div class="muted" style="margin-top:8px;font-size:10px">🔒 Secure checkout via Paystack (cards, mobile money, bank transfer). <span id="payStatus"></span></div>
+  </div>
+    <!-- Performance Analytics + Social Trading -->
+  <div class="card" style="margin-bottom:12px;border-left:3px solid var(--gold)"><div class="h"><h3>📈 Performance Analytics</h3><span class="pill" id="analyticsPill"><span class="dot gray"></span> Loading</span></span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px" id="strategyCards"><div class="muted" style="grid-column:1/-1;padding:10px;text-align:center">Loading analytics...</div></div>
+    <div class="h"><h3 style="font-size:11px">📊 By Currency Pair</h3></div>
+    <div style="overflow-x:auto;margin-bottom:10px"><table style="font-size:11px;width:100%"><thead><tr><th>Pair</th><th>Trades</th><th>Wins</th><th>Losses</th><th>WR</th><th>Net P&L</th></tr></thead><tbody id="pairPerfBody"><tr><td colspan="6" class="muted" style="padding:6px;text-align:center">No data</td></tr></tbody></table></div>
+  </div>
+  <div class="card" style="margin-bottom:12px;border-left:3px solid var(--green)"><div class="h"><h3>🏆 Social Trading Leaderboard</h3><span class="pill"><span class="dot green"></span> Live</span></div>
+    <div style="overflow-x:auto"><table style="font-size:11px;width:100%"><thead><tr><th>#</th><th>Trader</th><th>Tier</th><th>Trades</th><th>WR</th><th>Net P&L</th></tr></thead><tbody id="leaderboardBody"><tr><td colspan="6" class="muted" style="padding:6px;text-align:center">No traders yet</td></tr></tbody></table></div>
+    <div class="muted" style="margin-top:6px;font-size:10px">Top performers from QUARSHFX community. Trade more to climb the ranks!</div>
+  </div>
+  <div class="card" style="margin-bottom:12px"><div class="h"><h3>📱 Install Mobile App</h3></div>
+    <div style="font-size:12px;color:var(--txt-2);margin-bottom:8px">Install QUARSHFX as a native app on your phone for instant access. Works offline.</div>
+    <button class="btn gold" id="pwaBtn" style="display:none;width:100%">📱 Install App</button>
+    <div class="muted" style="font-size:10px;margin-top:6px">On iPhone: Safari > Share > Add to Home Screen. On Android: Chrome menu > Add to Home Screen.</div>
+  </div>
+
+  <!-- Broadcast / Newsletter (owner-only, hidden by default) -->
+  <div class="card" id="broadcastCard" style="margin-bottom:12px;display:none"><div class="h"><h3>📢 Broadcast / Newsletter</h3><span class="pill" id="bcSubs">0 subscribers</span></div>
+    <div style="font-size:12px;color:var(--txt-2);margin-bottom:8px" id="bcStats">Loading subscribers...</div>
+    <select id="bcRecipients" style="width:100%;background:var(--bg-2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px"><option value="all">All Subscribers</option><option value="pro">Pro Subscribers Only</option><option value="elite">Elite Subscribers Only</option></select>
+    <input id="bcSubject" placeholder="Email Subject" style="width:100%;background:var(--bg-1);border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--txt);font-size:13px;margin-bottom:6px">
+    <textarea id="bcMessage" placeholder="Type your message here..." rows="4" style="width:100%;background:var(--bg-1);border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--txt);font-size:13px;margin-bottom:6px;resize:vertical;font-family:inherit"></textarea>
+    <button class="btn gold" id="bcSendBtn" style="width:100%">📨 Send Broadcast</button>
+    <div id="bcResult" style="margin-top:8px;font-size:12px"></div>
+  </div>
+  <div class="row g2">
+    <div class="card"><div class="h"><h3>Bell History</h3></div><div id="alarmList" style="max-height:80px;overflow:auto;display:flex;flex-direction:column;gap:3px"></div></div>
+    <div class="card"><div class="h"><h3>Disclaimer</h3></div><div class="disclaimer"><b>⚠ Decision support, not guaranteed profit.</b></div><div class="owner-strip" style="margin-top:10px"><div class="av">SQ</div><div><div><b>Samuel Kwame Quarshie</b></div><div>Samuelquarshie184@gmail.com</div></div></div></div>
+  </div>
+  
+</div>
+  <footer>© QUARSHFX Intelligence · Samuel Kwame Quarshie · <b>v135 Pro Terminal</b></footer>
+</div>
+<div class="modal-overlay" id="authModal"><div class="modal">
+  <h2 id="modalTitle">Log In</h2>
+  <div id="authLoginForm">
+    <input id="authUser" placeholder="Username" autocomplete="username"><input id="authEmail" type="email" placeholder="Email (for admin/Paystack)" autocomplete="email" style="display:none">
+    <div class="pw-container"><input type="password" id="authPass" placeholder="Password" autocomplete="current-password"><button type="button" class="pw-toggle" onclick="togglePw('authPass',this)">👁</button></div>
+    <span class="forgot-link" onclick="showResetForm()">Forgot Password?</span>
+    <div class="err" id="authErr"></div>
+    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn gold" style="flex:1" id="authSubmit">Login</button><button class="btn" onclick="document.getElementById('authModal').classList.remove('show')">Cancel</button></div>
+    <div style="margin-top:8px;text-align:center;font-size:12px;color:var(--txt-2)">No account? <span class="switch-link" id="modalSwitch" onclick="openAuthModal('register')">Register</span></div>
+  </div>
+  <div id="authResetForm" style="display:none">
+    <p style="font-size:12px;color:var(--txt-2);margin-bottom:8px">Enter your username and new password.</p>
+    <input id="resetUser" placeholder="Username">
+    <div class="pw-container"><input type="password" id="resetPass" placeholder="New Password"><button type="button" class="pw-toggle" onclick="togglePw('resetPass',this)">👁</button></div>
+    <div class="err" id="resetErr"></div>
+    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn gold" style="flex:1" id="resetSubmit">Reset Password</button><button class="btn" onclick="showLoginForm()">Back</button></div>
+  </div>
+</div></div>
+<script src="/static/js/app.js?v=135"></script>
+<!-- AI Chat Assistant Widget -->
+<div id="chatFab" style="position:fixed;bottom:20px;right:20px;width:56px;height:56px;border-radius:50%;background:var(--grad-gold);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(224,169,46,.5);z-index:250;transition:transform .2s" onclick="toggleChat()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a1205" stroke-width="2.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span id="chatBadge" style="position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:2px 6px;display:none">1</span></div>
+<div id="chatBox" style="position:fixed;bottom:90px;right:20px;width:360px;max-width:calc(100vw - 40px);height:480px;max-height:calc(100vh - 120px);background:var(--bg-2);border:1px solid var(--line);border-radius:16px;display:none;flex-direction:column;z-index:260;box-shadow:0 20px 60px rgba(0,0,0,.6)">
+  <div style="background:linear-gradient(135deg,#0F1C33,#0A1322);border-bottom:1px solid var(--line);padding:14px 16px;border-radius:16px 16px 0 0;display:flex;align-items:center;gap:10px">
+    <div style="width:36px;height:36px;border-radius:50%;background:var(--grad-gold);display:flex;align-items:center;justify-content:center;font-size:18px">🤖</div>
+    <div style="flex:1"><b style="font-size:14px">QUARSHFX Assistant</b><br><span style="font-size:11px;color:var(--green-2)">● Online</span></div>
+    <button onclick="toggleChat()" style="background:none;border:none;color:var(--txt-2);font-size:22px;cursor:pointer">✕</button>
+  </div>
+  <div id="chatMessages" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px"></div>
+  <div id="chatSuggestions" style="padding:6px 14px;display:flex;gap:5px;flex-wrap:wrap"></div>
+  <div style="border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:8px">
+    <input id="chatInput" type="text" placeholder="Type your question..." style="flex:1;background:var(--bg-1);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--txt);font-size:13px" onkeydown="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()" style="background:var(--grad-gold);border:none;border-radius:8px;padding:0 14px;font-weight:800;cursor:pointer;color:#1a1205">➤</button>
+  </div>
+  <div style="padding:6px 14px;display:flex;justify-content:center;gap:14px;font-size:10px;border-top:1px solid var(--line)">
+    <a href="https://wa.me/233558103988?text=Hello%20QUARSHFX" target="_blank" style="color:var(--green-2);text-decoration:none">💬 WhatsApp</a>
+    <a href="mailto:quarshfx@gmail.com" style="color:var(--blue-2);text-decoration:none">📧 Email</a>
+  </div>
+</div>
+
+</body>
+</html>

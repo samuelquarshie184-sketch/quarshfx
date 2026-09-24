@@ -1,0 +1,1 @@
+{"weights": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "bias": 0.0, "trained": true, "n_samples": 6604, "train_accuracy": 0.691, "holdout_accuracy": 0.494, "trained_at": "2026-07-31T21:33:57+00:00", "algorithm": "randomforest", "feature_importances": {"rsi_norm": 0.187, "macd_norm": 0.178, "ema_diff_norm": 0.163, "vol_norm": 0.186, "momentum_norm": 0.147, "mean_revert_norm": 0.139}}

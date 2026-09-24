@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>QUARSHFX — Paystack Setup Guide</title>
+<style>
+:root{--bg:#05080F;--bg1:#0A1322;--bg2:#0F1C33;--line:#1c2c4a;--gold:#E0A92E;--gold2:#F7D774;--green:#34D399;--red:#F24B5A;--blue:#5aa2ff;--txt:#E8EDF6;--txt2:#9FB0CC;--txt3:#5E6F8C;--grad-gold:linear-gradient(135deg,#F7D774,#E0A92E 55%,#B8860B)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:radial-gradient(1200px 700px at 80% -8%,#14264a33,transparent 60%),var(--bg);color:var(--txt);line-height:1.7;padding:0 0 60px}
+.wrap{max-width:820px;margin:0 auto;padding:0 22px}
+.header{text-align:center;padding:50px 0 30px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.header .logo{font-size:28px;font-weight:900;margin-bottom:6px}.header .logo b{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.header h1{font-size:30px;font-weight:800;margin-bottom:8px}
+.header p{color:var(--txt2);font-size:15px}
+.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:12px;color:var(--gold2);font-weight:700;margin-bottom:14px}
+/* Steps */
+.step{background:linear-gradient(180deg,var(--bg2),var(--bg1));border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:18px;border-left:4px solid var(--gold)}
+.step .num{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--grad-gold);color:#1a1205;font-weight:900;font-size:16px;margin-right:10px;vertical-align:middle}
+.step h2{display:inline;font-size:20px;font-weight:800;vertical-align:middle}
+.step h3{font-size:14px;color:var(--gold2);margin:16px 0 8px;font-weight:700}
+.step p{color:var(--txt2);font-size:14px;margin-bottom:8px}
+.step ol,.step ul{margin:10px 0 10px 22px}.step li{color:var(--txt2);font-size:14px;margin-bottom:6px}
+.step .tip{background:rgba(52,211,153,.08);border:1px solid #1fb57a44;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13px;color:#9fe8c8}
+.step .warn{background:rgba(245,166,35,.08);border:1px solid #F5A62344;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13px;color:#ffd89e}
+.step .danger{background:rgba(242,75,90,.08);border:1px solid #F24B5A44;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13px;color:#ff9eab}
+/* Mockups */
+.mockup{background:#fff;border-radius:10px;padding:0;margin:14px 0;overflow:hidden;border:1px solid #e0e0e0;font-family:'Segoe UI',Arial;color:#333}
+.mockup-bar{background:#0EA5E9;color:#fff;padding:10px 16px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px}
+.mockup-bar.purple{background:#7C3AED}.mockup-bar.green{background:#059669}.mockup-bar.dark{background:#1e293b}
+.mockup-body{padding:16px}
+.mockup-body .field{margin-bottom:12px}
+.mockup-body .lbl{font-size:11px;color:#666;font-weight:700;text-transform:uppercase;margin-bottom:3px}
+.mockup-body .val{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;padding:8px 10px;font-family:monospace;font-size:12px;color:#1e293b;display:flex;justify-content:space-between;align-items:center}
+.mockup-body .val .hl{background:#fef3c7;padding:2px 6px;border-radius:4px;color:#92400e;font-weight:700}
+.mockup-body .btn-mock{display:inline-block;padding:6px 14px;border-radius:6px;font-size:12px;font-weight:700;margin:4px 4px 4px 0}
+.mockup-body .btn-mock.green{background:#059669;color:#fff}.mockup-body .btn-mock.blue{background:#0EA5E9;color:#fff}.mockup-body .btn-mock.gray{background:#e2e8f0;color:#475569}
+.mockup-body .nav-item{padding:8px 10px;font-size:13px;border-radius:6px;margin-bottom:2px}
+.mockup-body .nav-item.active{background:#eff6ff;color:#0EA5E9;font-weight:700;border-left:3px solid #0EA5E9}
+.mockup-body .nav-item .arrow{color:#0EA5E9;font-weight:900}
+/* Copy box */
+.copy-box{background:#0d1117;border:1px solid #1c2c4a;border-radius:8px;padding:12px 16px;margin:10px 0;font-family:'Courier New',monospace;font-size:13px;color:var(--green);word-break:break-all;position:relative}
+.copy-box .label{font-size:10px;color:var(--txt3);text-transform:uppercase;font-family:'Segoe UI';margin-bottom:4px;font-weight:700}
+.copy-box .copy-note{font-size:11px;color:var(--txt3);margin-top:6px;font-family:'Segoe UI'}
+/* Flow diagram */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0;justify-content:center}
+.flow-box{background:var(--bg1);border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-size:12px;text-align:center;font-weight:700}
+.flow-box.user{border-color:var(--blue);color:var(--blue)}
+.flow-box.app{border-color:var(--gold);color:var(--gold2)}
+.flow-box.pay{border-color:var(--green);color:var(--green)}
+.flow-arrow{color:var(--txt3);font-size:18px}
+/* Summary table */
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+th{text-align:left;color:var(--gold2);font-size:11px;text-transform:uppercase;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid #16223850;color:var(--txt2)}
+td code{background:#0d1117;padding:2px 6px;border-radius:4px;font-size:12px;color:var(--green)}
+.toc{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:30px}
+.toc h2{font-size:14px;color:var(--gold2);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
+.toc a{display:block;color:var(--txt2);font-size:14px;padding:4px 0;text-decoration:none;border-bottom:1px solid #16223850}
+.toc a:hover{color:var(--gold2)}
+.footer{text-align:center;color:var(--txt3);font-size:12px;padding-top:24px;border-top:1px solid var(--line);margin-top:30px}
+@media print{body{background:#fff;color:#000}.step{border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="header">
+  <div class="logo"><b>QUARSH</b>FX</div>
+  <span class="badge">📋 Setup Guide</span>
+  <h1>Paystack Payment Integration</h1>
+  <p>Step-by-step guide to connect Paystack to QUARSHFX Intelligence</p>
+  <p style="font-size:12px;color:var(--txt3);margin-top:6px">For Samuel Kwame Quarshie · Pro $30/mo · Elite $50/mo</p>
+</div>
+
+<div class="toc">
+  <h2>📑 Contents</h2>
+  <a href="#overview">How It Works (Payment Flow)</a>
+  <a href="#s1">Step 1 — Create Your Paystack Account</a>
+  <a href="#s2">Step 2 — Get Your API Keys (Test Mode)</a>
+  <a href="#s3">Step 3 — Set Up the Webhook URL</a>
+  <a href="#s4">Step 4 — Add Keys to Render</a>
+  <a href="#s5">Step 5 — Test a Payment</a>
+  <a href="#s6">Step 6 — Go Live (Real Money)</a>
+  <a href="#trouble">Troubleshooting</a>
+  <a href="#summary">Quick Reference</a>
+</div>
+
+<!-- FLOW -->
+<div class="step" id="overview">
+  <span class="num">💡</span><h2>How It Works — The Payment Flow</h2>
+  <p>Here's what happens when a subscriber pays. Understanding this makes the setup below make sense:</p>
+  <div class="flow">
+    <div class="flow-box user">1. Subscriber clicks<br>"Pay $30"</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box app">2. QUARSHFX creates<br>checkout (server-side price)</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box pay">3. Paystack page opens<br>(card / MoMo / bank)</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box pay">4. Subscriber pays<br>on Paystack</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box app">5. Webhook verifies<br>+ activates tier</div>
+  </div>
+  <div class="tip"><b>🔒 Why this is secure:</b> The price is always set by your server (not the subscriber), every payment is signature-verified, and we double-check with Paystack's API before activating. No one can fake a payment.</div>
+</div>
+
+<!-- STEP 1 -->
+<div class="step" id="s1">
+  <span class="num">1</span><h2>Create Your Paystack Account</h2>
+  <p>Paystack is free to sign up and works in Ghana. You only pay a small fee per successful transaction (~1.95%).</p>
+  <ol>
+    <li>Go to <b>https://dashboard.paystack.com</b></li>
+    <li>Click <b>"Create an account"</b> (green button, top right)</li>
+    <li>Fill in your details:
+      <ul>
+        <li><b>Business name:</b> QUARSHFX Intelligence</li>
+        <li><b>Email:</b> Samuelquarshie184@gmail.com</li>
+        <li><b>Password:</b> (choose a strong one)</li>
+        <li><b>Country:</b> Ghana 🇬🇭</li>
+      </ul>
+    </li>
+    <li>Verify your email (check your inbox for the confirmation link)</li>
+    <li>Log in to your new dashboard</li>
+  </ol>
+  <div class="mockup">
+    <div class="mockup-bar green">🚀 dashboard.paystack.com — Sign Up</div>
+    <div class="mockup-body">
+      <div style="text-align:center;padding:10px 0">
+        <div style="font-size:32px;margin-bottom:8px">💳</div>
+        <b style="font-size:18px;color:#1e293b">Paystack</b>
+        <p style="color:#666;font-size:13px;margin:4px 0 16px">Get paid by anyone, anywhere in the world</p>
+      </div>
+      <div class="field"><div class="lbl">Business Name</div><div class="val">QUARSHFX Intelligence</div></div>
+      <div class="field"><div class="lbl">Official Email</div><div class="val">Samuelquarshie184@gmail.com</div></div>
+      <div class="field"><div class="lbl">Password</div><div class="val">••••••••••••</div></div>
+      <div class="field"><div class="lbl">Country</div><div class="val">🇬🇭 Ghana <span class="hl">▾</span></div></div>
+      <div style="margin-top:10px"><span class="btn-mock green">Create my account →</span></div>
+    </div>
+  </div>
+  <div class="warn"><b>⚠ Business Verification:</b> To receive <b>real money</b> you'll need to complete business verification (KYC) in the dashboard — bank account details, ID, etc. You can do <b>Test Mode</b> payments immediately without verification.</div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step" id="s2">
+  <span class="num">2</span><h2>Get Your API Keys (Test Mode First)</h2>
+  <p>Your API keys connect QUARSHFX to Paystack. Start with <b>TEST keys</b> (fake money) to verify everything works, then switch to LIVE keys.</p>
+  <h3>📍 Where to find them:</h3>
+  <ol>
+    <li>Log in to <b>dashboard.paystack.com</b></li>
+    <li>On the left sidebar, click <b>"Settings"</b> (gear icon, near the bottom)</li>
+    <li>Click <b>"API Keys & Webhooks"</b></li>
+    <li>You'll see two keys: <b>Secret Key</b> and <b>Public Key</b></li>
+  </ol>
+  <div class="mockup">
+    <div class="mockup-bar purple">⚙ Settings → API Keys & Webhooks</div>
+    <div class="mockup-body" style="display:flex;gap:16px">
+      <div style="width:200px;border-right:1px solid #e2e8f0;padding-right:16px">
+        <div class="nav-item">📊 Dashboard</div>
+        <div class="nav-item">💸 Transactions</div>
+        <div class="nav-item">🧾 Customers</div>
+        <div class="nav-item">🔗 Products</div>
+        <div class="nav-item">💵 Settlements</div>
+        <div class="nav-item active"><span class="arrow">▸</span> ⚙ Settings</div>
+        <div style="margin-left:16px">
+          <div class="nav-item active" style="font-size:12px;color:#7C3AED">API Keys & Webhooks</div>
+          <div class="nav-item" style="font-size:12px;color:#666">Business Details</div>
+          <div class="nav-item" style="font-size:12px;color:#666">Bank Accounts</div>
+        </div>
+      </div>
+      <div style="flex:1">
+        <div class="field">
+          <div class="lbl">🔑 Secret Key (copy this one)</div>
+          <div class="val">sk_test_d0e3a7b2f5c81e9<span class="hl">📋 Copy</span></div>
+        </div>
+        <div class="field">
+          <div class="lbl">🔑 Public Key</div>
+          <div class="val">pk_test_4b9f2a7e1c06d38<span class="hl">📋 Copy</span></div>
+        </div>
+        <div class="tip" style="margin-top:8px;font-size:12px">
+          <b>Test Mode is ON</b> — these keys process <b>fake payments</b>. Toggle to Live Mode (top right of dashboard) to get <code style="color:#92400e">sk_live_...</code> keys for real money.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="copy-box">
+    <div class="label">Your Secret Key will look like:</div>
+    sk_test_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX<br>
+    <div class="copy-note">Starts with "sk_test_" for test mode, "sk_live_" for real money. Always starts with "sk_".</div>
+  </div>
+  <div class="danger"><b>🚨 NEVER share your Secret Key publicly.</b> It goes only in Render's environment variables. The Public Key (pk_...) is safe to expose. Never put the Secret Key in your GitHub repo or the .env.example file.</div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step" id="s3">
+  <span class="num">3</span><h2>Set Up the Webhook URL</h2>
+  <p>The webhook is how Paystack tells QUARSHFX "this payment succeeded" so we can activate the subscriber. This is <b>essential</b> — without it, payments won't auto-activate.</p>
+  <h3>📍 Where to set it:</h3>
+  <ol>
+    <li>Still on <b>Settings → API Keys & Webhooks</b> (same page as Step 2)</li>
+    <li>Scroll down to the <b>"Webhooks"</b> section</li>
+    <li>In the <b>"Webhook URL"</b> field, paste this exact URL:</li>
+  </ol>
+  <div class="copy-box">
+    <div class="label">Webhook URL — copy & paste exactly:</div>
+    https://quarshfx-intelligence.onrender.com/api/payments/webhook
+  </div>
+  <div class="mockup">
+    <div class="mockup-bar purple">⚙ Settings → API Keys & Webhooks (scroll down)</div>
+    <div class="mockup-body">
+      <h3 style="color:#1e293b;font-size:15px;margin-bottom:12px">🔔 Webhooks</h3>
+      <p style="color:#666;font-size:13px;margin-bottom:10px">Paystack will send an event to this URL whenever a transaction happens.</p>
+      <div class="field">
+        <div class="lbl">Webhook URL</div>
+        <div class="val" style="background:#ecfdf5;border-color:#059669">
+          https://quarshfx-intelligence.onrender.com/api/payments/webhook
+        </div>
+      </div>
+      <div style="margin-top:10px"><span class="btn-mock green">✓ Save Webhook</span></div>
+    </div>
+  </div>
+  <div class="tip"><b>✅ After saving:</b> Paystack may show "Last delivery: Failed" at first — this is <b>normal</b> until you complete Step 4 (adding keys to Render). It will change to "Success" once the app can verify the webhook signature.</div>
+</div>
+
+<!-- STEP 4 -->
+<div class="step" id="s4">
+  <span class="num">4</span><h2>Add Keys to Render (Environment Variables)</h2>
+  <p>This is where you connect your Paystack keys to your live app on Render. These values are stored securely — they never go in your GitHub code.</p>
+  <h3>📍 Where to set them:</h3>
+  <ol>
+    <li>Go to <b>https://dashboard.render.com</b></li>
+    <li>Click your <b>quarshfx-intelligence</b> web service</li>
+    <li>In the left menu, click <b>"Environment"</b></li>
+    <li>Add these 3 environment variables (click "Add Environment Variable" for each):</li>
+  </ol>
+  <table>
+    <tr><th>Key</th><th>Value</th></tr>
+    <tr><td><code>PAYSTACK_SECRET_KEY</code></td><td>Your secret key (from Step 2)</td></tr>
+    <tr><td><code>PAYSTACK_PUBLIC_KEY</code></td><td>Your public key (from Step 2)</td></tr>
+    <tr><td><code>PAYSTACK_CALLBACK_URL</code></td><td>https://quarshfx-intelligence.onrender.com/app?paid=1</td></tr>
+  </table>
+  <div class="mockup">
+    <div class="mockup-bar dark">🖥 render.com — quarshfx-intelligence → Environment</div>
+    <div class="mockup-body">
+      <div class="field">
+        <div class="lbl">Key</div><div class="val" style="background:#1e293b;color:#34D399;border-color:#334155">PAYSTACK_SECRET_KEY</div>
+        <div class="lbl" style="margin-top:6px">Value</div><div class="val" style="background:#1e293b;color:#34D399;border-color:#334155">sk_test_d0e3a7b2f5c81e9...</div>
+      </div>
+      <div class="field">
+        <div class="lbl">Key</div><div class="val" style="background:#1e293b;color:#34D399;border-color:#334155">PAYSTACK_PUBLIC_KEY</div>
+        <div class="lbl" style="margin-top:6px">Value</div><div class="val" style="background:#1e293b;color:#34D399;border-color:#334155">pk_test_4b9f2a7e1c06d38...</div>
+      </div>
+      <div class="field">
+        <div class="lbl">Key</div><div class="val" style="background:#1e293b;color:#34D399;border-color:#334155">PAYSTACK_CALLBACK_URL</div>
+        <div class="lbl" style="margin-top:6px">Value</div><div class="val" style="background:#1e293b;color:#34D399;border-color:#334155;font-size:11px">https://quarshfx-intelligence.onrender.com/app?paid=1</div>
+      </div>
+      <div style="margin-top:10px"><span class="btn-mock blue">💾 Save Changes</span></div>
+    </div>
+  </div>
+  <div class="warn"><b>⚠ After saving:</b> Render will automatically restart your app (takes 1-2 minutes). Wait for the green "Live" status before testing.</div>
+  <div class="tip"><b>💡 Optional — change prices without redeploying:</b> You can also add <code style="color:#92400e">PLAN_PRO_PRICE</code> and <code style="color:#92400e">PLAN_ELITE_PRICE</code> env vars here to change subscription prices anytime without uploading new code.</div>
+</div>
+
+<!-- STEP 5 -->
+<div class="step" id="s5">
+  <span class="num">5</span><h2>Test a Payment (Test Mode)</h2>
+  <p>Before accepting real money, test that the full flow works. Paystack provides test card numbers that simulate real payments.</p>
+  <h3>📍 How to test:</h3>
+  <ol>
+    <li>Make sure you have <b>v10.5 deployed</b> (footer says "v10.5 Paystack + Security")</li>
+    <li>Go to <b>https://quarshfx-intelligence.onrender.com/app</b></li>
+    <li><b>Register</b> a test account (click the user icon → Register)</li>
+    <li>Scroll to the <b>Subscription</b> card → click <b>"Pay $30"</b> (Pro)</li>
+    <li>You'll be redirected to the Paystack checkout page</li>
+    <li>Enter this <b>test card</b> (fake — won't charge anything):</li>
+  </ol>
+  <div class="copy-box">
+    <div class="label">Test Card Number (successful payment):</div>
+    4084 0840 8408 4081<br>
+    <div class="copy-note">Expiry: <b>any future date</b> (e.g. 12/30) · CVV: <b>any 3 digits</b> (e.g. 123)</div>
+  </div>
+  <div class="mockup">
+    <div class="mockup-bar green">🔒 Paystack Checkout — Secure Payment</div>
+    <div class="mockup-body" style="max-width:360px;margin:0 auto">
+      <div style="text-align:center;margin-bottom:12px">
+        <div style="font-size:24px">💳</div>
+        <b style="font-size:15px">Pay $30.00</b>
+        <p style="font-size:12px;color:#666">QUARSHFX Intelligence — Pro Trader</p>
+      </div>
+      <div class="field"><div class="lbl">Card Number</div><div class="val">4084 0840 8408 4081</div></div>
+      <div style="display:flex;gap:8px">
+        <div class="field" style="flex:1"><div class="lbl">Expiry</div><div class="val">12 / 30</div></div>
+        <div class="field" style="flex:1"><div class="lbl">CVV</div><div class="val">123</div></div>
+      </div>
+      <div style="margin-top:8px"><span class="btn-mock green" style="width:100%;text-align:center;display:block">🔒 Pay $30.00</span></div>
+      <p style="text-align:center;font-size:10px;color:#999;margin-top:8px">🔐 Secured by Paystack · Powered by Stripe</p>
+    </div>
+  </div>
+  <div class="tip"><b>✅ Success looks like:</b> After paying, you'll be redirected back to QUARSHFX. Your subscription pill should change from <b>"Free"</b> to <b>"Pro Trader" (green dot)</b>. This confirms the webhook is working!</div>
+  <div class="copy-box">
+    <div class="label">Other test cards (for testing failures):</div>
+    <b>Declined:</b> 4084 0000 0000 0002 → payment fails (good for testing error handling)
+  </div>
+</div>
+
+<!-- STEP 6 -->
+<div class="step" id="s6">
+  <span class="num">6</span><h2>Go Live (Accept Real Money)</h2>
+  <p>Once testing works, switch to real money. This requires business verification (KYC) in Paystack.</p>
+  <ol>
+    <li>In the Paystack dashboard, complete <b>Business Verification</b>:
+      <ul>
+        <li>Settings → Business Details → fill in your info</li>
+        <li>Add your <b>bank account</b> (where payouts land)</li>
+        <li>Upload your <b>Ghana Card / ID</b></li>
+        <li>Wait for Paystack to approve (usually 1-3 business days)</li>
+      </ul>
+    </li>
+    <li>Once verified, toggle <b>"Go Live"</b> (top right of dashboard)</li>
+    <li>Go to <b>Settings → API Keys</b> again — you'll now see <b>LIVE keys</b> (<code>sk_live_...</code>)</li>
+    <li>Copy the <b>Live Secret Key</b></li>
+    <li>Back on <b>Render → Environment</b>, replace <code>PAYSTACK_SECRET_KEY</code> with the live key</li>
+    <li>Save → Render restarts → you're now accepting <b>real payments</b> 🎉</li>
+  </ol>
+  <div class="danger"><b>🚨 Critical:</b> When switching to live mode, update <b>BOTH</b> the Secret Key AND Public Key on Render with the live versions (<code>sk_live_...</code> and <code>pk_live_...</code>). If you mix test and live keys, payments will fail.</div>
+  <div class="tip"><b>💰 Payouts:</b> Paystack automatically sends your collected money to your bank account (set during verification). Check <b>Settlements</b> in the dashboard to see payout schedules.</div>
+</div>
+
+<!-- TROUBLESHOOTING -->
+<div class="step" id="trouble">
+  <span class="num">🔧</span><h2>Troubleshooting</h2>
+  <h3>"Paystack not connected — contact owner"</h3>
+  <p>The app can't find your Secret Key. Check that <code>PAYSTACK_SECRET_KEY</code> is set correctly in Render Environment and starts with <code>sk_</code>.</p>
+  <h3>Payment succeeds but tier doesn't activate</h3>
+  <p>The webhook isn't reaching your app. Check:
+    <ol>
+      <li>The webhook URL in Paystack is <b>exactly</b>: <code>https://quarshfx-intelligence.onrender.com/api/payments/webhook</code></li>
+      <li>Render shows "Live" (not sleeping) — free tier sleeps after inactivity</li>
+      <li>In Paystack dashboard, check Webhooks → see if "Last delivery" shows Success or Failed</li>
+    </ol>
+  </p>
+  <h3>Webhook shows "Failed" in Paystack</h3>
+  <p>This usually means the Secret Key on Render doesn't match the key in Paystack (signature mismatch). Make sure you copied the <b>same</b> key to both places.</p>
+  <h3>Test card not working</h3>
+  <p>Make sure your dashboard is in <b>Test Mode</b> (toggle top right). Test cards only work in Test Mode. In Live Mode, use a real card.</p>
+  <h3>"401 Unauthorized" on payment button</h3>
+  <p>You need to <b>register/login</b> first. Payments are tied to user accounts. Click the user icon (top right) → Register or Login.</p>
+</div>
+
+<!-- SUMMARY -->
+<div class="step" id="summary">
+  <span class="num">📋</span><h2>Quick Reference Card</h2>
+  <table>
+    <tr><th>What</th><th>Where</th><th>Value</th></tr>
+    <tr><td>Secret Key</td><td>Paystack → Settings → API Keys</td><td><code>sk_test_...</code> / <code>sk_live_...</code></td></tr>
+    <tr><td>Public Key</td><td>Paystack → Settings → API Keys</td><td><code>pk_test_...</code> / <code>pk_live_...</code></td></tr>
+    <tr><td>Webhook URL</td><td>Paystack → Settings → Webhooks</td><td><code>/api/payments/webhook</code></td></tr>
+    <tr><td>Secret Key (env)</td><td>Render → Environment</td><td><code>PAYSTACK_SECRET_KEY=sk_...</code></td></tr>
+    <tr><td>Public Key (env)</td><td>Render → Environment</td><td><code>PAYSTACK_PUBLIC_KEY=pk_...</code></td></tr>
+    <tr><td>Callback URL (env)</td><td>Render → Environment</td><td><code>?paid=1</code></td></tr>
+    <tr><td>Test Card</td><td>Paystack checkout (test mode)</td><td><code>4084 0840 8408 4081</code></td></tr>
+    <tr><td>Pro Price</td><td>Render env (optional)</td><td><code>PLAN_PRO_PRICE=30</code></td></tr>
+    <tr><td>Elite Price</td><td>Render env (optional)</td><td><code>PLAN_ELITE_PRICE=50</code></td></tr>
+  </table>
+  <div class="tip"><b>📝 Checklist before going live:</b>
+    <ul style="margin-top:6px">
+      <li>☐ v10.5 deployed (footer shows "v10.5 Paystack + Security")</li>
+      <li>☐ Paystack account created + email verified</li>
+      <li>☐ Test keys added to Render Environment</li>
+      <li>☐ Webhook URL saved in Paystack</li>
+      <li>☐ Test payment successful (tier changed to Pro)</li>
+      <li>☐ Business verification completed (KYC)</li>
+      <li>☐ Switched to Live keys on Render</li>
+    </ul>
+  </div>
+</div>
+
+<div class="footer">
+  © QUARSHFX Intelligence · Samuel Kwame Quarshie · Samuelquarshie184@gmail.com · +233 558 103 988<br>
+  This guide was auto-generated. Paystack's interface may change — always refer to <a href="https://paystack.com/docs" style="color:var(--gold2)">paystack.com/docs</a> for the latest.
+</div>
+</div>
+</body>
+</html>

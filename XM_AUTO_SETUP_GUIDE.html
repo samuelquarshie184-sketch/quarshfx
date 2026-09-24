@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUARSHFX — XM Auto-Execution Setup Guide (v128)</title>
+<style>
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:#05080F;color:#E8EDF6;margin:0;padding:24px;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto}
+h1{color:#F7D774;font-size:22px} h2{color:#F7D774;font-size:17px;margin-top:28px;border-bottom:1px solid #1c2c4a;padding-bottom:6px}
+.card{background:#0A1322;border:1px solid #1c2c4a;border-radius:12px;padding:16px;margin:14px 0}
+.warn{background:#3a1518;border:1px solid #ff6675;color:#ffb0b8;border-radius:10px;padding:14px;margin:14px 0;font-weight:600}
+.ok{background:#0e2a20;border:1px solid #34D399;color:#9fe8c9;border-radius:10px;padding:14px;margin:14px 0}
+code{background:#0F1C33;padding:2px 7px;border-radius:5px;font-family:Consolas,monospace;font-size:13px;color:#F7D774}
+.step{display:flex;gap:12px;margin:10px 0}
+.n{background:linear-gradient(135deg,#F7D774,#E0A92E);color:#1a1405;font-weight:800;border-radius:50%;min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+td,th{border:1px solid #1c2c4a;padding:8px;text-align:left}
+th{color:#F7D774;background:#0F1C33}
+a{color:#5aa2ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🤖 QUARSHFX × XM Auto-Execution — Setup Guide</h1>
+<p>Version 128 · The MT5 Expert Advisor places focus-pair signals on your XM account automatically, with every safety gate enforced server-side.</p>
+
+<div class="warn">⛔ RULE ZERO: DEMO ACCOUNT FIRST.<br>
+Create an XM <b>DEMO</b> account in MT5 (File → Open an Account → Demo). Run the EA on demo for at least <b>1–2 weeks</b>. Only switch to your real account when you have watched it behave correctly on every signal. Auto-execution bugs trade real money — the demo phase is how you make sure there are none.</div>
+
+<h2>What you need</h2>
+<table>
+<tr><th>Item</th><th>Details</th></tr>
+<tr><td>Windows PC (always on) or Windows VPS</td><td>VPS ~$5–13/month is more reliable than home power. The EA only runs while MT5 is open.</td></tr>
+<tr><td>XM MT5</td><td>Install from <a href="https://www.xm.com">xm.com</a> → Platforms → MT5</td></tr>
+<tr><td>The two files in this zip</td><td><code>QUARSHFX_EA.mq5</code> and this guide</td></tr>
+</table>
+
+<h2>Part 1 — Server side (Render, 5 minutes)</h2>
+<div class="step"><div class="n">1</div><div>In Render → Environment, add these variables:<br>
+<code>MT5_BRIDGE_ENABLED</code> = <code>true</code><br>
+<code>MT5_BRIDGE_TOKEN</code> = a long random text you invent (e.g. 30+ characters — keep it secret)<br>
+<code>AUTO_EXECUTE_MODE</code> = <code>confirm</code> ← start with this!</div></div>
+<div class="step"><div class="n">2</div><div>Save and wait for the redeploy. Test: open <code>https://quarshfx-intelligence.onrender.com/api/mt5/status</code> — it should say <code>"enabled": true, "mode": "confirm"</code>.</div></div>
+
+<h2>Part 2 — MT5 side (10 minutes)</h2>
+<div class="step"><div class="n">3</div><div>Open MT5 → <b>File → Open Data Folder</b> → <code>MQL5/Experts/</code> → copy <code>QUARSHFX_EA.mq5</code> there.</div></div>
+<div class="step"><div class="n">4</div><div>In MT5 press <b>F4</b> (MetaEditor) → open the file → press <b>F7</b> (Compile). It must say <b>0 errors</b>.</div></div>
+<div class="step"><div class="n">5</div><div><b>CRITICAL:</b> MT5 → <b>Tools → Options → Expert Advisors</b> → tick <b>"Allow WebRequest for listed URL"</b> → click Add → paste:<br><code>https://quarshfx-intelligence.onrender.com</code></div></div>
+<div class="step"><div class="n">6</div><div>Back in MT5 (on your <b>DEMO</b> account): drag <b>QUARSHFX_EA</b> from the Navigator onto <b>ONE chart</b> (any chart, e.g. AUDUSD). In the inputs set <b>BridgeToken</b> to the exact same token from Part 1. Set <b>RiskPercent</b> = 1.0, <b>MaxLots</b> = 0.10.</div></div>
+<div class="step"><div class="n">7</div><div>Enable <b>Algo Trading</b> (button in the toolbar must turn green). The Experts log should print: <code>QUARSHFX EA started</code>.</div></div>
+<div class="step"><div class="n">8</div><div>Verify the connection: open <code>/api/mt5/status</code> again — after ~2 minutes <code>"ea_connected": true</code>.</div></div>
+
+<h2>Part 3 — How it trades</h2>
+<div class="card">
+<b>CONFIRM mode (default):</b> signal fires → Telegram message shows <b>[🚀 EXECUTE ON XM]</b> → you tap it → the server re-checks every gate (loss limits, focus pair, market open, cooldowns) → queues → the EA places the market order within ~2 seconds with SL and TP1 set. MT5 closes the trade automatically at TP1 (win) or SL (loss). The EA reports the result → your loss limiter and challenge tracker update automatically.
+</div>
+<div class="card">
+<b>AUTO mode</b> (set <code>AUTO_EXECUTE_MODE=auto</code> only after weeks of clean demo confirm-mode testing): signals execute automatically when all gates pass. You get a Telegram message: "🤖 AUTO-EXECUTED on XM…".
+</div>
+<div class="card">
+<b>🛑 KILL SWITCH:</b> open <code>https://quarshfx-intelligence.onrender.com/api/mt5/halt</code> (POST) or set the halt via the API — the EA immediately closes all its positions and stops trading. Clear it with <code>{"halt": false}</code>.
+</div>
+
+<h2>The safety stack (what can stop a trade)</h2>
+<table>
+<tr><th>Gate</th><th>Where</th></tr>
+<tr><td>2 losses/day · 4/week → STOP</td><td>Server (before queueing)</td></tr>
+<tr><td>Focus pairs only (AUD/USD, USD/JPY + promoted)</td><td>Server</td></tr>
+<tr><td>Market must be open</td><td>Server</td></tr>
+<tr><td>One position per symbol · 4h cooldown per symbol</td><td>Server</td></tr>
+<tr><td>Max 6 commands/day</td><td>Server</td></tr>
+<tr><td>Risk % sizing from real account balance</td><td>EA (local balance — always accurate)</td></tr>
+<tr><td>Hard MaxLots cap (default 0.10)</td><td>EA</td></tr>
+<tr><td>Symbol allowlist + magic number</td><td>EA</td></tr>
+<tr><td>Kill switch = close all + halt</td><td>Server → EA</td></tr>
+</table>
+
+<h2>Testing checklist (do ALL of this on demo)</h2>
+<div class="card">
+☐ WebRequest URL added — no "WebRequest blocked" errors in the Experts log<br>
+☐ <code>/api/mt5/status</code> shows <code>ea_connected: true</code><br>
+☐ Next signal → tap EXECUTE → order appears in MT5 within seconds with correct SL/TP<br>
+☐ Lot size matches ~1% risk of the demo balance<br>
+☐ Trade closes at TP1 or SL automatically<br>
+☐ Telegram reports the closed result + your loss counters update<br>
+☐ Test the kill switch: positions close, trading stops<br>
+☐ Let it run 1–2 weeks. Only then consider a REAL account — and even then, smallest size first.
+</div>
+
+<div class="warn">Final honesty note: auto-execution removes the 20-second human pause. The gates enforce discipline, but no gate knows what you know. If the Live Edge tracker shows the edge fading, halt the bridge first and ask questions later.</div>
+
+<p style="color:#5E6F8C;font-size:12px">QUARSHFX Intelligence · Samuel Kwame Quarshie · v128</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUARSHFX Intelligence — Live Preview</title>
+<style>
+:root{
+  --bg-0:#05080F; --bg-1:#0A1322; --bg-2:#0F1C33;
+  --line:#1c2c4a; --line-soft:#16223850;
+  --gold:#E0A92E; --gold-2:#F7D774; --gold-deep:#B8860B;
+  --blue:#2f7fe0; --blue-2:#5aa2ff;
+  --green:#1FB57A; --green-2:#34D399; --green-bg:#0e2a2040;
+  --red:#F24B5A; --red-2:#ff6675; --red-bg:#2a141840;
+  --amber:#F5A623;
+  --txt:#E8EDF6; --txt-2:#9FB0CC; --txt-3:#5E6F8C;
+  --radius:16px; --shadow:0 18px 50px -22px rgba(0,0,0,.75);
+  --grad-gold:linear-gradient(135deg,#F7D774,#E0A92E 55%,#B8860B);
+  --grad-blue:linear-gradient(135deg,#2f7fe0,#5aa2ff);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Inter,system-ui,-apple-system,Arial,sans-serif;
+  background:radial-gradient(1200px 700px at 80% -8%,#14264a33,transparent 60%),radial-gradient(900px 600px at -5% 10%,#1a3a2a30,transparent 55%),var(--bg-0);
+  color:var(--txt);min-height:100vh;line-height:1.45;-webkit-font-smoothing:antialiased}
+.mono{font-variant-numeric:tabular-nums}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;padding:12px 22px;background:linear-gradient(180deg,#08111f 0%,#0a142464 100%);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:44px;height:44px;filter:drop-shadow(0 4px 10px #00000080)}
+.brand .name{font-weight:800;letter-spacing:.5px;font-size:18px;line-height:1}
+.brand .name b{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .sub{font-size:10px;letter-spacing:3px;color:var(--txt-3);text-transform:uppercase}
+.topbar .spacer{flex:1}
+.clock{font-size:13px;color:var(--txt-2);text-align:right}
+.clock b{color:var(--gold-2);font-size:15px}
+.nav-tabs{display:flex;gap:4px;background:var(--bg-2);padding:5px;border-radius:12px;border:1px solid var(--line)}
+.nav-tabs a{padding:7px 14px;border-radius:8px;font-size:13px;color:var(--txt-2);font-weight:600}
+.nav-tabs a.active{background:var(--grad-gold);color:#1a1205}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line)}
+.dot{width:8px;height:8px;border-radius:50%}
+.dot.green{background:var(--green-2);box-shadow:0 0 0 0 #34d39966;animation:pulse 2s infinite}
+.dot.red{background:var(--red-2)}.dot.amber{background:var(--amber)}.dot.gray{background:var(--txt-3)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #34d39980}70%{box-shadow:0 0 0 7px #34d39900}100%{box-shadow:0 0 0 0 #34d39900}}
+.wrap{max-width:1500px;margin:0 auto;padding:18px 22px 60px}
+.row{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(180deg,var(--bg-2),var(--bg-1));border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card .h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.card .h h3{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--txt-2)}
+.kpi{font-size:26px;font-weight:800}.kpi.up{color:var(--green-2)}.kpi.down{color:var(--red-2)}.kpi.gold{color:var(--gold-2)}
+.muted{color:var(--txt-3);font-size:12px}
+.ctrl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:4px}
+.seg button{background:none;border:none;color:var(--txt-2);padding:7px 14px;border-radius:7px;font-weight:700;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--grad-blue);color:#fff}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--txt-2)}
+.switch{width:46px;height:25px;background:#22304d;border-radius:30px;position:relative;cursor:pointer;border:1px solid var(--line)}
+.switch.on{background:var(--green)}
+.switch::after{content:"";position:absolute;width:19px;height:19px;border-radius:50%;background:#fff;top:2px;left:2px}
+.switch.on::after{transform:translateX(21px)}
+.btn{padding:9px 16px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);color:var(--txt);font-weight:700;font-size:13px;cursor:pointer}
+.btn.gold{background:var(--grad-gold);color:#1a1205;border:none}
+.btn.danger{background:var(--red);color:#fff;border:none}
+.btn.green{background:var(--green);color:#031a10;border:none}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--txt-3);font-size:11px;text-transform:uppercase;letter-spacing:.6px;padding:9px 10px;border-bottom:1px solid var(--line);font-weight:700}
+td{padding:10px;border-bottom:1px solid var(--line-soft)}
+tr:hover td{background:#ffffff06}
+.tag{display:inline-block;padding:3px 9px;border-radius:7px;font-size:11px;font-weight:800}
+.tag.buy{background:var(--green-bg);color:var(--green-2);border:1px solid #1fb57a55}
+.tag.sell{background:var(--red-bg);color:var(--red-2);border:1px solid #f24b5a55}
+.tag.neutral{background:#1a233350;color:var(--txt-3)}
+.strbar{height:7px;border-radius:5px;background:#1a2740;overflow:hidden;width:80px;display:inline-block;vertical-align:middle}
+.strbar i{display:block;height:100%;border-radius:5px}
+.spark{width:120px;height:34px}
+.sess{display:flex;gap:8px;flex-wrap:wrap}
+.sess .s{flex:1;min-width:90px;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.sess .s.on{border-color:var(--green);box-shadow:0 0 0 1px #1fb57a55 inset}
+.sess .s small{color:var(--txt-3);font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.sess .s b{display:block;font-size:13px;margin-top:3px}
+.bell{position:relative;cursor:pointer}
+.bell .badge{position:absolute;top:-6px;right:-6px;background:var(--gold);color:#1a1205;font-size:10px;font-weight:800;border-radius:999px;padding:1px 5px}
+.disclaimer{background:linear-gradient(135deg,#3a1d12,#241208);border:1px solid #6b3a1e;border-radius:12px;padding:13px 16px;font-size:12px;color:#ffcfb0}
+.disclaimer b{color:#ffb877}
+.owner-strip{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--txt-2)}
+.owner-strip .av{width:38px;height:38px;border-radius:50%;background:var(--grad-gold);display:flex;align-items:center;justify-content:center;color:#1a1205;font-weight:800}
+footer{margin-top:26px;text-align:center;color:var(--txt-3);font-size:12px;padding-top:18px;border-top:1px solid var(--line)}
+.preview-banner{background:linear-gradient(90deg,#1a3a6e,#0f1c33);border:1px solid #2f7fe0;border-radius:10px;padding:9px 14px;font-size:12px;color:#9fd0ff;margin-bottom:14px;display:flex;gap:8px;align-items:center}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}}
+@media(max-width:680px){.g4,.g3,.g2{grid-template-columns:1fr}.topbar{flex-wrap:wrap}.brand .sub{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 220 220"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F7D774"/><stop offset="45%" stop-color="#E0A92E"/><stop offset="100%" stop-color="#B8860B"/></linearGradient><linearGradient id="d" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0B1E3B"/><stop offset="100%" stop-color="#06101F"/></linearGradient><linearGradient id="c" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1FB57A"/><stop offset="100%" stop-color="#34D399"/></linearGradient></defs><rect x="6" y="6" width="208" height="208" rx="48" fill="url(#d)" stroke="url(#g)" stroke-width="3"/><circle cx="110" cy="104" r="60" fill="none" stroke="url(#g)" stroke-width="13"/><line x1="150" y1="150" x2="188" y2="188" stroke="url(#g)" stroke-width="14" stroke-linecap="round"/><rect x="78" y="120" width="9" height="34" rx="2" fill="#34D399"/><rect x="96" y="100" width="9" height="54" rx="2" fill="#34D399"/><rect x="114" y="80" width="9" height="74" rx="2" fill="url(#c)"/><rect x="132" y="66" width="9" height="88" rx="2" fill="#34D399"/><circle cx="110" cy="104" r="9" fill="#06101F"/><circle cx="110" cy="104" r="5" fill="url(#g)"/></svg>
+    <div><div class="name"><b>QUARSH</b>FX</div><div class="sub">Intelligence</div></div>
+  </div>
+  <div class="nav-tabs"><a href="#" class="active">Dashboard</a><a href="#">Academy</a></div>
+  <div class="spacer"></div>
+  <div class="pill"><span class="dot green"></span> Markets Open</div>
+  <div class="pill"><span class="dot green"></span> Live Scan</div>
+  <div class="bell"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E0A92E" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="badge">2</span></div>
+  <div class="clock"><b class="mono" id="clk">22:16:28</b><br><small style="color:var(--txt-3)">UTC · server-time</small></div>
+</div>
+
+<div class="wrap">
+  <div class="preview-banner">🟢 <span><b>Live preview</b> — this is the real dashboard UI. The deployed app polls the FastAPI signal engine every few seconds and renders identical live data (ECB forex + CoinGecko crypto feeds).</span></div>
+
+  <!-- AI + BROKER ROW -->
+  <div class="row g2" style="margin-bottom:14px">
+    <div class="card">
+      <div class="h"><h3>🧠 AI Signal Model</h3><span class="pill"><span class="dot green"></span> active</span></div>
+      <div class="row g3">
+        <div><div class="muted">Trained samples</div><div class="kpi mono" style="font-size:18px">7,837</div></div>
+        <div><div class="muted">Holdout accuracy</div><div class="kpi gold mono" style="font-size:18px">52.4%</div></div>
+        <div><div class="muted">Outcomes buffered</div><div class="mono" style="font-size:16px">0/25</div></div>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:var(--txt-3)">Logistic regression on 6 indicators · +2pp vs coin-flip · retrains every 25 outcomes · <span style="color:var(--amber)">honest baseline, learns from real results</span></div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn">↻ Retrain Now</button><button class="btn">What is this?</button></div>
+    </div>
+
+    <div class="card">
+      <div class="h"><h3>🔌 Broker Bridge — OANDA v20</h3><span class="pill"><span class="dot green"></span> Practice</span></div>
+      <div class="row g3">
+        <div><div class="muted">Environment</div><div class="mono" style="font-size:15px;font-weight:700;color:var(--green-2)">practice</div></div>
+        <div><div class="muted">Live Balance (OANDA)</div><div class="kpi gold mono" style="font-size:18px">$10,000.00</div></div>
+        <div><div class="muted">Unrealised P&amp;L</div><div class="mono" style="font-size:16px;color:var(--green-2)">+42.18</div></div>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:var(--green-2)">Practice connected — real market data &amp; fills with demo money. Swap token to <b>OANDA_ENVIRONMENT=live</b> for real-money execution.</div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn">↻ Sync Account</button><button class="btn">Re-read .env</button></div>
+    </div>
+    <div class="card">
+      <div class="h"><h3>✉️ Notifications &amp; Email</h3><span class="pill"><span class="dot green"></span> SMTP ready</span></div>
+      <div style="display:flex;gap:8px;margin-bottom:10px"><button class="btn gold">Send Test Email</button><span class="muted" style="align-self:center">to <b>Samuelquarshie184@gmail.com</b></span></div>
+      <div class="muted" style="margin-bottom:6px">Dispatch log (proves messages really went out):</div>
+      <div style="max-height:96px;overflow:auto;display:flex;flex-direction:column;gap:5px">
+        <div style="font-size:11px;display:flex;gap:6px;align-items:center"><span>✅</span><span class="tag neutral" style="font-size:9px">email</span><span style="color:var(--green-2);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">EUR/USD SELL · 66.5% — QUARSHFX</span><span style="color:var(--txt-3)">22:18:12</span></div>
+        <div style="font-size:11px;display:flex;gap:6px;align-items:center"><span>✅</span><span class="tag neutral" style="font-size:9px">telegram</span><span style="color:var(--green-2);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">QUARSHFX SIGNAL — EUR/USD (SELL)</span><span style="color:var(--txt-3)">22:18:12</span></div>
+        <div style="font-size:11px;display:flex;gap:6px;align-items:center"><span>❌</span><span class="tag neutral" style="font-size:9px">whatsapp</span><span style="color:var(--red-2);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">no credentials</span><span style="color:var(--txt-3)">22:18:12</span></div>
+        <div style="font-size:11px;display:flex;gap:6px;align-items:center"><span>✅</span><span class="tag neutral" style="font-size:9px">email</span><span style="color:var(--green-2);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">✅ QUARSHFX order filled — EUR/USD</span><span style="color:var(--txt-3)">22:18:40</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g4" style="margin-bottom:14px">
+    <div class="card"><div class="h"><h3>Account Balance</h3><span class="pill">DEMO</span></div><div class="kpi gold mono">$10,000.00</div><div class="muted">Demo · reset each session</div></div>
+    <div class="card"><div class="h"><h3>Net P&amp;L</h3></div><div class="kpi up mono">+$486.30</div><div class="muted">6 closed trades</div></div>
+    <div class="card"><div class="h"><h3>Win Rate</h3></div><div class="kpi up mono">66.7%</div><div class="muted">4W / 2L</div></div>
+    <div class="card"><div class="h"><h3>Open Positions</h3></div><div class="kpi mono">2</div><div class="muted">live cap: 6/day · 1 used</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <div class="ctrl">
+      <div class="seg"><button class="on">DEMO</button><button>LIVE</button></div>
+      <div class="toggle"><div class="switch on"></div><span>Auto-Trade <small style="color:var(--txt-3)">(≥65% strength · live cap 6/day)</small></span></div>
+      <div class="toggle"><div class="switch on"></div><span>Telegram</span></div>
+      <div class="toggle"><div class="switch on"></div><span>WhatsApp</span></div>
+      <div class="toggle"><div class="switch on"></div><span>Email</span></div>
+      <div class="spacer" style="flex:1"></div>
+      <button class="btn">↻ Rescan Now</button>
+      <button class="btn danger">■ STOP AUTO-TRADE</button>
+    </div>
+  </div>
+
+  <div class="row g2" style="margin-bottom:14px">
+    <div class="card" style="grid-column:span 2">
+      <div class="h"><h3>Live Signals — Forex · Metals · Crypto</h3><span class="muted">last scan 22:16:28 · 9 assets</span></div>
+      <table><thead><tr><th>Asset</th><th>Price</th><th>Chg%</th><th>RSI</th><th>Trend</th><th>Strength</th><th>Signal</th><th>Entry</th><th>SL</th><th>TP</th><th>AI</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><b><span class="dot green" style="display:inline-block;width:7px;height:7px;margin-right:5px"></span>EUR/USD</b><div class="muted" style="font-size:10px">forex</div></td><td class="mono">1.1448</td><td class="mono" style="color:var(--red-2)">-0.42%</td><td class="mono" style="color:var(--txt)">31.6 <span style="font-size:9px;color:var(--txt-3)">NEUTRAL</span></td><td style="color:var(--red-2)">▼</td><td><span class="strbar"><i style="width:66%;background:#F7D774"></i></span> <b class="mono" style="margin-left:4px">66.5%</b></td><td><span class="tag sell">SELL</span></td><td class="mono">1.1448</td><td class="mono" style="color:var(--red-2)">1.1565</td><td class="mono" style="color:var(--green-2)">1.1214</td><td class="mono" style="font-size:11px;color:var(--green-2)" title="P(up)=0.494 agrees">1.1%</td><td><button class="btn green" style="padding:5px 9px;font-size:11px">COPY</button></td></tr>
+        <tr><td><b><span class="dot green" style="display:inline-block;width:7px;height:7px;margin-right:5px"></span>USD/CAD</b><div class="muted" style="font-size:10px">forex</div></td><td class="mono">1.4202</td><td class="mono" style="color:var(--green-2)">+0.18%</td><td class="mono" style="color:var(--red-2)">77.0 <span style="font-size:9px;color:var(--txt-3)">OVERBOUGHT</span></td><td style="color:var(--green-2)">▲</td><td><span class="strbar"><i style="width:75%;background:#F7D774"></i></span> <b class="mono" style="margin-left:4px">75.6%</b></td><td><span class="tag neutral">WAIT</span></td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td><td class="mono" style="font-size:11px;color:var(--red-2)" title="P(up)=0.495 disagrees">1.1%</td><td></td></tr>
+        <tr><td><b><span class="dot green" style="display:inline-block;width:7px;height:7px;margin-right:5px"></span>AUD/USD</b><div class="muted" style="font-size:10px">forex</div></td><td class="mono">0.69382</td><td class="mono" style="color:var(--red-2)">-0.31%</td><td class="mono" style="color:var(--green-2)">26.3 <span style="font-size:9px;color:var(--txt-3)">OVERSOLD</span></td><td style="color:var(--red-2)">▼</td><td><span class="strbar"><i style="width:72%;background:#F7D774"></i></span> <b class="mono" style="margin-left:4px">72.1%</b></td><td><span class="tag neutral">WAIT</span></td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td><td></td></tr>
+        <tr><td><b><span class="dot green" style="display:inline-block;width:7px;height:7px;margin-right:5px"></span>USD/CHF</b><div class="muted" style="font-size:10px">forex</div></td><td class="mono">0.80276</td><td class="mono" style="color:var(--green-2)">+0.22%</td><td class="mono" style="color:var(--txt)">61.3</td><td style="color:var(--green-2)">▲</td><td><span class="strbar"><i style="width:59%;background:#F5A623"></i></span> <b class="mono" style="margin-left:4px">59.0%</b></td><td><span class="tag buy">BUY</span></td><td class="mono">0.80276</td><td class="mono" style="color:var(--red-2)">0.80108</td><td class="mono" style="color:var(--green-2)">0.80612</td><td><button class="btn green" style="padding:5px 9px;font-size:11px">COPY</button></td></tr>
+        <tr><td><b><span class="dot green" style="display:inline-block;width:7px;height:7px;margin-right:5px"></span>USD/JPY</b><div class="muted" style="font-size:10px">forex</div></td><td class="mono">161.15</td><td class="mono" style="color:var(--green-2)">+0.09%</td><td class="mono" style="color:var(--txt)">59.4</td><td style="color:var(--green-2)">▲</td><td><span class="strbar"><i style="width:57%;background:#F5A623"></i></span> <b class="mono" style="margin-left:4px">56.9%</b></td><td><span class="tag buy">BUY</span></td><td class="mono">161.15</td><td class="mono" style="color:var(--red-2)">160.70</td><td class="mono" style="color:var(--green-2)">162.05</td><td><button class="btn green" style="padding:5px 9px;font-size:11px">COPY</button></td></tr>
+        <tr><td><b><span class="dot green" style="display:inline-block;width:7px;height:7px;margin-right:5px"></span>BTC/USD</b><div class="muted" style="font-size:10px">crypto</div></td><td class="mono">62,565.24</td><td class="mono" style="color:var(--red-2)">-1.12%</td><td class="mono" style="color:var(--txt)">35.6</td><td style="color:var(--red-2)">▼</td><td><span class="strbar"><i style="width:43%;background:#5E6F8C"></i></span> <b class="mono" style="margin-left:4px">43.2%</b></td><td><span class="tag neutral">WAIT</span></td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td><td></td></tr>
+        <tr><td><b><span class="dot green" style="display:inline-block;width:7px;height:7px;margin-right:5px"></span>XAU/USD</b><div class="muted" style="font-size:10px">metal · yahoo</div></td><td class="mono">4,187.30</td><td class="mono" style="color:var(--green-2)">+0.34%</td><td class="mono" style="color:var(--txt)">48.1</td><td style="color:var(--red-2)">▼</td><td><span class="strbar"><i style="width:28%;background:#5E6F8C"></i></span> <b class="mono" style="margin-left:4px">28.3%</b></td><td><span class="tag neutral">WAIT</span></td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td><td></td></tr>
+        <tr><td><b><span class="dot green" style="display:inline-block;width:7px;height:7px;margin-right:5px"></span>XAG/USD</b><div class="muted" style="font-size:10px">metal · yahoo</div></td><td class="mono">62.815</td><td class="mono" style="color:var(--red-2)">-0.15%</td><td class="mono" style="color:var(--txt)">48.4</td><td style="color:var(--red-2)">▼</td><td><span class="strbar"><i style="width:44%;background:#5E6F8C"></i></span> <b class="mono" style="margin-left:4px">44.3%</b></td><td><span class="tag neutral">WAIT</span></td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td><td></td></tr>
+      </tbody></table>
+      <div class="muted" style="margin-top:8px">Signals shown from <b style="color:var(--gold-2)">55%</b> · auto-trades trigger from <b style="color:var(--green-2)">65%</b>. Entry/SL/TP are 1:2 risk-reward.</div>
+    </div>
+
+    <div class="card">
+      <div class="h"><h3>Market Sessions</h3><span class="pill"><span class="dot amber"></span> London/NY soon</span></div>
+      <div class="sess">
+        <div class="s on"><small>Sydney</small><b>OPEN</b><small style="color:var(--txt-3)">Asia/Pacific</small></div>
+        <div class="s"><small>Tokyo</small><b>CLOSED</b><small style="color:var(--txt-3)">Asia</small></div>
+        <div class="s"><small>London</small><b>CLOSED</b><small style="color:var(--txt-3)">Europe</small></div>
+        <div class="s"><small>New York</small><b>CLOSED</b><small style="color:var(--txt-3)">Americas</small></div>
+      </div>
+      <div class="muted" style="margin-top:12px">Crypto markets are <b style="color:var(--green-2)">open 24/7</b>.</div>
+    </div>
+  </div>
+
+  <div class="row g4" style="margin-bottom:14px">
+    <div class="card">
+      <div class="h"><h3>🔥 Strong-Signal Feed</h3></div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg-2)"><div style="display:flex;justify-content:space-between;align-items:center"><b>EUR/USD</b><span class="tag sell">SELL</span></div><div class="mono" style="font-size:12px;margin-top:6px;color:var(--txt-2)">Str <b style="color:#F7D774">66.5%</b> · RSI 31.6 · Entry 1.1448</div><div class="mono" style="font-size:11px;color:var(--txt-3)">SL 1.1565 · TP 1.1214</div></div>
+        <div style="border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg-2)"><div style="display:flex;justify-content:space-between;align-items:center"><b>AUD/USD</b><span class="tag neutral">WATCH</span></div><div class="mono" style="font-size:12px;margin-top:6px;color:var(--txt-2)">Str <b style="color:#F7D774">72.1%</b> · RSI 26.3 (oversold)</div><div class="mono" style="font-size:11px;color:var(--txt-3)">Waiting reversal confirmation</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="h"><h3>Open Positions</h3></div>
+      <table><thead><tr><th>Symbol</th><th>Dir</th><th>Entry</th><th>Str</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><b>EUR/USD</b><div class="muted" style="font-size:10px">demo·auto</div></td><td><span class="tag sell">SELL</span></td><td class="mono">1.1448</td><td class="mono">66.5%</td><td><button class="btn" style="padding:4px 8px;font-size:11px">CLOSE</button></td></tr>
+        <tr><td><b>USD/CHF</b><div class="muted" style="font-size:10px">demo·manual</div></td><td><span class="tag buy">BUY</span></td><td class="mono">0.80276</td><td class="mono">59.0%</td><td><button class="btn" style="padding:4px 8px;font-size:11px">CLOSE</button></td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <div class="h"><h3>Performance Report</h3></div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="row g2"><div><div class="muted">Gross Profit</div><div class="kpi up mono" style="font-size:18px">+$642.0</div></div><div><div class="muted">Gross Loss</div><div class="kpi down mono" style="font-size:18px">$155.7</div></div></div>
+        <div><div class="muted">Best / Worst</div><div class="mono" style="font-size:14px"><span style="color:var(--green-2)">+284.0</span> / <span style="color:var(--red-2)">-98.5</span></div></div>
+        <div><div class="muted">Total Trades</div><div class="kpi mono" style="font-size:18px">6</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="h"><h3>Broker Positions</h3><span class="muted">real OANDA</span></div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2)"><span><b>EUR_USD</b> <span class="tag sell" style="font-size:10px">SELL</span></span><span class="mono" style="font-size:11px;color:var(--txt-2)">-1000 @ 1.1448</span><span class="mono" style="color:var(--green-2)">+42.18</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2)"><span><b>XAU_USD</b> <span class="tag buy" style="font-size:10px">BUY</span></span><span class="mono" style="font-size:11px;color:var(--txt-2)">+100 @ 2291.8</span><span class="mono" style="color:var(--green-2)">+8.40</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACKTEST PANEL -->
+  <div class="card" style="margin-bottom:14px">
+    <div class="h"><h3>🔬 Strategy Backtest</h3><span class="pill"><span class="dot green"></span> done</span></div>
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
+      <span class="toggle">Min strength: <b style="color:var(--gold-2)">55%</b></span>
+      <span class="toggle">Risk/trade: <b style="color:var(--gold-2)">2%</b></span>
+      <button class="btn gold">▶ Run Backtest</button>
+      <span class="muted">Replays real history through the live signal engine</span>
+    </div>
+    <div class="row g4" style="margin-bottom:14px">
+      <div><div class="muted">Total Trades</div><div class="kpi mono" style="font-size:20px">225</div></div>
+      <div><div class="muted">Win Rate</div><div class="kpi mono" style="font-size:20px;color:var(--gold-2)">36.5%</div></div>
+      <div><div class="muted">Net P&amp;L</div><div class="kpi mono" style="font-size:20px;color:var(--green-2)">+$2,905</div></div>
+      <div><div class="muted">Return</div><div class="kpi mono" style="font-size:20px;color:var(--green-2)">+3.63%</div></div>
+    </div>
+    <table><thead><tr><th>Asset</th><th>Trades</th><th>Win Rate</th><th>Net P&amp;L</th><th>Return</th><th>Max DD</th><th>Profit Factor</th></tr></thead>
+    <tbody>
+      <tr><td><b>USD/CHF</b></td><td class="mono">39</td><td class="mono">47.4%</td><td class="mono" style="color:var(--green-2)">+$3,093</td><td class="mono">+30.9%</td><td class="mono">5.9%</td><td class="mono">1.80</td></tr>
+      <tr><td><b>USD/JPY</b></td><td class="mono">44</td><td class="mono">41.9%</td><td class="mono" style="color:var(--green-2)">+$2,124</td><td class="mono">+21.2%</td><td class="mono">10.6%</td><td class="mono">1.44</td></tr>
+      <tr><td><b>GBP/USD</b></td><td class="mono">44</td><td class="mono">36.4%</td><td class="mono" style="color:var(--green-2)">+$487</td><td class="mono">+4.9%</td><td class="mono">9.8%</td><td class="mono">1.09</td></tr>
+      <tr><td><b>EUR/USD</b></td><td class="mono">39</td><td class="mono">31.6%</td><td class="mono" style="color:var(--red-2)">-$466</td><td class="mono">-4.7%</td><td class="mono">23.5%</td><td class="mono">0.92</td></tr>
+      <tr><td><b>AUD/USD</b></td><td class="mono">25</td><td class="mono">24.0%</td><td class="mono" style="color:var(--red-2)">-$1,673</td><td class="mono">-16.7%</td><td class="mono">20.0%</td><td class="mono">0.56</td></tr>
+    </tbody></table>
+    <div class="disclaimer" style="margin-top:12px"><b>⚠ Backtested on historical data. No slippage/spread modelled. Past performance does NOT guarantee future results.</b></div>
+    <div class="muted" style="margin-top:6px">8 assets tested · avg 28.1 trades/asset · low WR but positive expectancy from 1:2 risk-reward</div>
+  </div>
+
+  <div class="row g2">
+    <div class="card">
+      <div class="h"><h3>📈 Equity Curve</h3><span class="pill"><span class="dot green"></span> SQLite · saved</span></div>
+      <div style="height:130px;display:flex;align-items:flex-end;gap:3px;border-bottom:1px solid var(--line);padding-bottom:4px">
+        <div title="EUR/USD +250" style="flex:1;min-width:6px;height:45%;background:#34D399;border-radius:3px 3px 0 0;opacity:.85"></div>
+        <div title="USD/CHF -80" style="flex:1;min-width:6px;height:38%;background:#F24B5A;border-radius:3px 3px 0 0;opacity:.85"></div>
+        <div title="GBP/USD +180" style="flex:1;min-width:6px;height:62%;background:#34D399;border-radius:3px 3px 0 0;opacity:.85"></div>
+        <div title="USD/JPY +95" style="flex:1;min-width:6px;height:55%;background:#34D399;border-radius:3px 3px 0 0;opacity:.85"></div>
+        <div title="EUR/USD -45" style="flex:1;min-width:6px;height:50%;background:#F24B5A;border-radius:3px 3px 0 0;opacity:.85"></div>
+        <div title="XAU/USD +320" style="flex:1;min-width:6px;height:88%;background:#34D399;border-radius:3px 3px 0 0;opacity:.85"></div>
+      </div>
+      <div class="muted" style="margin-top:8px">Equity <b class="mono" style="color:var(--green-2)">$10,720</b> · 6 closed · baseline $10,000 <span style="color:var(--txt-3)">— survives restarts</span></div>
+    </div>
+    <div class="card">
+      <div class="h"><h3>🧾 Trade History</h3><span class="muted">persisted</span></div>
+      <table><thead><tr><th>Symbol</th><th>Dir</th><th>P&amp;L</th><th>Mode</th><th>Closed</th></tr></thead>
+      <tbody>
+        <tr><td><b>XAU/USD</b></td><td><span class="tag buy" style="font-size:10px">BUY</span></td><td class="mono" style="color:var(--green-2)">+320</td><td><span class="tag neutral" style="font-size:9px">demo</span></td><td class="muted">22:41:08</td></tr>
+        <tr><td><b>EUR/USD</b></td><td><span class="tag sell" style="font-size:10px">SELL</span></td><td class="mono" style="color:var(--red-2)">-45</td><td><span class="tag neutral" style="font-size:9px">demo</span></td><td class="muted">22:38:55</td></tr>
+        <tr><td><b>USD/JPY</b></td><td><span class="tag buy" style="font-size:10px">BUY</span></td><td class="mono" style="color:var(--green-2)">+95</td><td><span class="tag sell" style="font-size:9px">LIVE</span></td><td class="muted">22:35:21</td></tr>
+        <tr><td><b>GBP/USD</b></td><td><span class="tag buy" style="font-size:10px">BUY</span></td><td class="mono" style="color:var(--green-2)">+180</td><td><span class="tag neutral" style="font-size:9px">demo</span></td><td class="muted">22:30:02</td></tr>
+        <tr><td><b>USD/CHF</b></td><td><span class="tag sell" style="font-size:10px">SELL</span></td><td class="mono" style="color:var(--red-2)">-80</td><td><span class="tag neutral" style="font-size:9px">demo</span></td><td class="muted">22:24:17</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="row g2">
+    <div class="card">
+      <div class="h"><h3>Bell History</h3><span class="muted">recent strong-signal alerts</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2)"><span><b>EUR/USD</b> <span class="tag sell" style="font-size:10px">SELL</span></span><span class="mono" style="color:#F7D774">66.5%</span><small style="color:var(--txt-3)">22:16:28</small></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2)"><span><b>AUD/USD</b> <span class="tag sell" style="font-size:10px">SELL</span></span><span class="mono" style="color:#34D399">72.1%</span><small style="color:var(--txt-3)">22:15:14</small></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2)"><span><b>USD/CAD</b> <span class="tag buy" style="font-size:10px">BUY</span></span><span class="mono" style="color:#F7D774">75.6%</span><small style="color:var(--txt-3)">22:14:02</small></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="h"><h3>Risk Disclaimer</h3></div>
+      <div class="disclaimer"><b>⚠ Signals are decision support, not guaranteed profit.</b> Past performance and signal strength are not a promise of results. Trading forex, metals, CFDs and crypto carries substantial risk of loss. This platform does not constitute financial advice — never trade money you cannot afford to lose.</div>
+      <div class="owner-strip" style="margin-top:14px"><div class="av">SQ</div><div><div><b>Samuel Kwame Quarshie</b></div><div>Samuelquarshie184@gmail.com · +233 558 103 988</div><div style="color:var(--txt-3)">Accra, Ghana</div></div></div>
+    </div>
+  </div>
+
+  <footer>© QUARSHFX Intelligence · Built by Samuel Kwame Quarshie · Phase 6 — Multi-User Accounts &amp; Auth (private ledgers, PBKDF2 security)</footer>
+</div>
+
+<script>
+setInterval(()=>{const d=new Date();const el=document.getElementById('clk');if(el)el.textContent=d.toISOString().slice(11,19);},1000);
+</script>
+</body>
+</html>

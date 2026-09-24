@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7D774"/>
+      <stop offset="45%" stop-color="#E0A92E"/>
+      <stop offset="100%" stop-color="#B8860B"/>
+    </linearGradient>
+    <linearGradient id="darkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1E3B"/>
+      <stop offset="100%" stop-color="#06101F"/>
+    </linearGradient>
+    <linearGradient id="chartGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1FB57A"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- badge -->
+  <rect x="6" y="6" width="208" height="208" rx="48" fill="url(#darkGrad)" stroke="url(#goldGrad)" stroke-width="3"/>
+  <rect x="16" y="16" width="188" height="188" rx="40" fill="none" stroke="#1d6fb8" stroke-width="1" opacity="0.35"/>
+
+  <!-- stylised Q -->
+  <circle cx="110" cy="104" r="60" fill="none" stroke="url(#goldGrad)" stroke-width="13" filter="url(#glow)"/>
+  <!-- candlestick / trend tail of the Q -->
+  <line x1="150" y1="150" x2="188" y2="188" stroke="url(#goldGrad)" stroke-width="14" stroke-linecap="round" filter="url(#glow)"/>
+
+  <!-- rising candlesticks inside the Q -->
+  <g filter="url(#glow)">
+    <rect x="78" y="120" width="9" height="34" rx="2" fill="#34D399"/>
+    <rect x="96" y="100" width="9" height="54" rx="2" fill="#34D399"/>
+    <rect x="114" y="80"  width="9" height="74" rx="2" fill="url(#chartGrad)"/>
+    <rect x="132" y="66"  width="9" height="88" rx="2" fill="#34D399"/>
+    <line x1="82" y1="112" x2="136" y2="58" stroke="#34D399" stroke-width="2.5" opacity="0.55"/>
+  </g>
+
+  <!-- center spark dot -->
+  <circle cx="110" cy="104" r="9" fill="#06101F"/>
+  <circle cx="110" cy="104" r="5" fill="url(#goldGrad)"/>
+</svg>
